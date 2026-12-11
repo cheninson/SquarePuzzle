@@ -1,0 +1,16 @@
+App Store Connect 儲存結果 — 2026-12-09
+App ID：6841879455；Bundle ID：com.cheninson.SquarePuzzle；版本 1.0。
+已儲存並重新讀取確認：英文、繁中、簡中名稱與副標題、宣傳文字、描述、關鍵字、支援／行銷 URL、隱私政策 URL；版權 2026 Chen Jen Hsien；英文審查備註。
+分類：遊戲／解謎／休閒；主要語言保留英文（美國）。
+短名稱已被占用，實際儲存名稱：
+Animal Playground: Puzzle Trio
+動物遊樂園：拼拼消消轉轉
+动物游乐园：拼拼消消转转
+
+未重新送審；原版本狀態仍為「已拒絕」，既有 build 為 1.0 (2)。
+使用者移除內購審查項目後，已更新並重新載入確認三語免廣告名稱、描述與英文內購審查備註。
+內部參照名稱已改為 Animal Playground Ad-Free；產品 ID 保留 com.cheninson.SquarePuzzle.fullversion。
+已放回提交項目草稿；狀態為「準備審查」，沒有送出審查。
+價格、供應地區、家人共享與既有審查截圖未變更。
+App 隱私目前仍聲明不收集資料，與 Firebase／AdMob 使用不符，須依正式 SDK 與廣告設定校正，沒有推測填答。
+簡中政策連到繁中頁的儲存曾被自動核准拒絕；已補齊並部署簡中頁，改填對應 URL 後儲存成功。

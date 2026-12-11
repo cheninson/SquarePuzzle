@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="launch-controller">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="launch-scene">
+            <objects>
+                <viewController id="launch-controller" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="launch-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="PlaygroundLogo" translatesAutoresizingMaskIntoConstraints="NO" id="launch-mark">
+                                <rect key="frame" x="31.5" y="252" width="330" height="220"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="480" id="mark-max-width"/>
+                                    <constraint firstAttribute="width" secondItem="launch-mark" secondAttribute="height" multiplier="1.5" id="mark-aspect"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="動物遊樂園" textAlignment="center" adjustsFontSizeToFit="YES" minimumScaleFactor="0.7" translatesAutoresizingMaskIntoConstraints="NO" id="launch-title">
+                                <rect key="frame" x="24" y="490" width="345" height="48"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="32"/>
+                                <color key="textColor" name="LaunchTitle"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="拼一拼、消一消、轉一轉" textAlignment="center" adjustsFontSizeToFit="YES" minimumScaleFactor="0.7" translatesAutoresizingMaskIntoConstraints="NO" id="launch-tagline">
+                                <rect key="frame" x="24" y="544" width="345" height="24"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" name="LaunchSubtitle"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="launch-safe"/>
+                        <color key="backgroundColor" name="LaunchBackground"/>
+                        <constraints>
+                            <constraint firstItem="launch-mark" firstAttribute="width" secondItem="launch-view" secondAttribute="width" multiplier="0.84" priority="999" id="mark-width"/>
+                            <constraint firstItem="launch-mark" firstAttribute="centerX" secondItem="launch-view" secondAttribute="centerX" id="mark-center-x"/>
+                            <constraint firstItem="launch-mark" firstAttribute="centerY" secondItem="launch-view" secondAttribute="centerY" constant="-64" id="mark-center-y"/>
+                            <constraint firstItem="launch-title" firstAttribute="top" secondItem="launch-mark" secondAttribute="bottom" constant="18" id="title-top"/>
+                            <constraint firstItem="launch-title" firstAttribute="leading" secondItem="launch-view" secondAttribute="leading" constant="24" id="title-left"/>
+                            <constraint firstAttribute="trailing" secondItem="launch-title" secondAttribute="trailing" constant="24" id="title-right"/>
+                            <constraint firstItem="launch-title" firstAttribute="height" constant="48" id="title-height"/>
+                            <constraint firstItem="launch-tagline" firstAttribute="top" secondItem="launch-title" secondAttribute="bottom" constant="6" id="tagline-top"/>
+                            <constraint firstItem="launch-tagline" firstAttribute="leading" secondItem="launch-view" secondAttribute="leading" constant="24" id="tagline-left"/>
+                            <constraint firstAttribute="trailing" secondItem="launch-tagline" secondAttribute="trailing" constant="24" id="tagline-right"/>
+                            <constraint firstItem="launch-tagline" firstAttribute="height" constant="24" id="tagline-height"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="launch-responder" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="PlaygroundLogo" width="1536" height="1024"/>
+        <namedColor name="LaunchBackground">
+            <color red="0.9568627451" green="0.9647058824" blue="0.9803921569" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LaunchTitle">
+            <color red="0.0666666667" green="0.0941176471" blue="0.1529411765" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LaunchSubtitle">
+            <color red="0.0666666667" green="0.0941176471" blue="0.1529411765" alpha="0.6" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

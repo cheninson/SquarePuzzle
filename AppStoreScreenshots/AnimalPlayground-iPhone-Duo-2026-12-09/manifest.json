@@ -1,0 +1,362 @@
+[
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/01-home.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "39d91765b694b3e730a44b97105b9af9f8fbc9c27c338440962e57f89cdda526",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/01-home.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/02-animal-puzzle.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "80677c9e6bf08c0ca148806b4d6ce2bc30f487b718ef092a80113d25fed6afc2",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/02-animal-puzzle.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/03-animal-pop.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "4e6df39a4171b0de8baf3d16aa8e2aab75d400f19000c9dc37d86dc1c401a220",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/03-animal-pop.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/04-animal-spin.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "7bfde3a365aa70c50f6fb77e9ce6c3a857961f27c751dacfb1bd62012ac5d332",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/04-animal-spin.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/05-puzzle-large.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "17d8ffc11f00c5bad2ec0dbafe87b17a2b1eeeb723189b82cd78ec8fd843437e",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/05-puzzle-large.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/06-puzzle-easy.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "c681520cbc7f97d124dc2aafd07bbc6524f9dae8eb436bbaa13a2e8330b644ec",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/06-puzzle-easy.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/07-before-start.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "31e46584ce22a39bdcd9930f5e09eab45ef4536d47045613ae250ebe8191c6a8",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/07-before-start.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/08-level-select.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d61d2145e46c1d126c22a9c0512bb9c1d7b043788e0dd74e36aaf33e4858e711",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/08-level-select.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/09-history.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "1640ecde364c8d543cfbe3c0070ab3686bfa8924ff1192299c36542873d437ea",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/09-history.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-outer-1398x2034/10-tutorial.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "c5513f9a716fcd67b1abf8da0f3c4a0d514a643b38309731a24078a0de967f6d",
+    "audit": "checks/zh-Hant/iPhone-Duo-outer-1398x2034/10-tutorial.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/01-home.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "042f949f1fed03560a3b5a5018d4feb916d7c746c00ec6902bcccea1efe4ba1b",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/01-home.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/02-animal-puzzle.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "cf3687801118bc1edea304a27a13f78999d78284827f4cc5857a0a73f5351c5f",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/02-animal-puzzle.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/03-animal-pop.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "46fdabb30e5d5fe2a9a89eb34762d40cfba9d59a4ed28d6527b7138eaa7b35a8",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/03-animal-pop.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/04-animal-spin.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d1c46b70cde0a86be723059229874715fe33c62cbb981c80c3305f1ab7a11d0f",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/04-animal-spin.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/05-puzzle-large.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "3ad95d15ad6f1f6d8193ad18317a9fed26dd0beb217602210604352d3d03fac1",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/05-puzzle-large.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/06-puzzle-easy.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "4bb2020dbf9bf367a3066661822d27844b2e8167e54cc6f3df14309c335558be",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/06-puzzle-easy.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/07-before-start.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "7f825311f355b51867f3888ed0b3a11e0eb8ee911c71eb543f64f68e7b39bd4f",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/07-before-start.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/08-level-select.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "1348f9b64b471f312c74597fc03428d75f6cc8bbdc9aa24a9b7dbe4ae5e93a9a",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/08-level-select.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/09-history.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "f219a2b5bf4d4f747d7134d1dde129e2776cb3db8decc530a1319d126056f309",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/09-history.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-Duo-inner-2007x2853/10-tutorial.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "f2e400817e1246c10adbf7ae2fe3f32b8a99f2ac750d7f83fe2ef18aef020993",
+    "audit": "checks/zh-Hant/iPhone-Duo-inner-2007x2853/10-tutorial.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/01-home.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "a420de47bd131da3fb0ba9e8fdcef2da7a47c662a33354cb98e6730585984c10",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/01-home.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/02-animal-puzzle.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "beffd793d6234c10b8ab289a4af4b7394e55d8cf5723c6d6a0e4afc6216b7fae",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/02-animal-puzzle.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/03-animal-pop.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "5e87e1e8299adac72f76db5cdf41896704065d70ff2cc81aac6eea8aeb2af3af",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/03-animal-pop.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/04-animal-spin.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "8e944de584773104ca5b907909ade56281998c8c308a280b7fa69c11532833ea",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/04-animal-spin.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/05-puzzle-large.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "133fd6b1a2af404eb9757ef1dd26d0969262a50c753b936aedf97e245274a7fe",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/05-puzzle-large.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/06-puzzle-easy.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "c2ef10581e48e7e73d2653ba66471e826dbaedea39e74f8d72819828aba3ba5f",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/06-puzzle-easy.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/07-before-start.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "65a2f0f601467f2b7d5e3ab2ee252e5d23f1a4824b85954edac50555ce964c7e",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/07-before-start.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/08-level-select.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "6f668fe0d2a0c0ebb35474c9a6693210d9f383f6a311fc9689aa0bbcb8618ab6",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/08-level-select.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/09-history.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "654cf41ef9efd42cbf0e5cd8d160fb0b34cd641c9104f10fb96d3e51f79d5bdc",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/09-history.json"
+  },
+  {
+    "file": "en/iPhone-Duo-outer-1398x2034/10-tutorial.png",
+    "width": 1398,
+    "height": 2034,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "a6c3d6751e3bd71def88ac6b05983f14071df22bb917d7484cf5e4a8c77ce2ee",
+    "audit": "checks/en/iPhone-Duo-outer-1398x2034/10-tutorial.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/01-home.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "a66f6282edf77847ab2ce96ba4fecf30dc08ecfb8a5e5057c2626de40349aada",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/01-home.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/02-animal-puzzle.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "2469d10b70648017a2747e7b145e23c246475f4474a9c697cefef7f61839aebe",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/02-animal-puzzle.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/03-animal-pop.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "3a9365a6057cc92b25ed149097f8a7b70a15b427ca020f95eaa4829a785ae83f",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/03-animal-pop.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/04-animal-spin.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d414dcd0c73332e1ab093b4e36f683a357a963bf20cc4622c022c6f921b5c88e",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/04-animal-spin.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/05-puzzle-large.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "629b10795c279838247009932617dda2191be4c5cdf9bb7086b52d4ddcbe5a63",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/05-puzzle-large.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/06-puzzle-easy.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "07cf875940c066b19c6f1b64125c834a3fd28ba97666479a5525a596300f6815",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/06-puzzle-easy.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/07-before-start.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "e9846944cb00716da4d3e9b8767bc21196e233c9c70b3ee3ef9132a576ccfa22",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/07-before-start.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/08-level-select.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "eb5888f8cb4ceccfa22c4e0e4382dc87f4e6e62103e93d0b8e937e57696f42c9",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/08-level-select.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/09-history.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d3bcf0ac6d4d71f4e62f6efdf480264c4e73504a54c85978e5ce147772ac3c34",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/09-history.json"
+  },
+  {
+    "file": "en/iPhone-Duo-inner-2007x2853/10-tutorial.png",
+    "width": 2007,
+    "height": 2853,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "e33055e6fa137f703265775286c931519285dd3af0b14c10ea2573c2122baef5",
+    "audit": "checks/en/iPhone-Duo-inner-2007x2853/10-tutorial.json"
+  }
+]

@@ -1,0 +1,62 @@
+上次 App Review 問題與處理方式 — 2026-12-09
+
+一、上次實際拒絕原因
+Apple 訊息日期：2026-12-05 02:01（App Store Connect 顯示）
+提交日期：2026-12-04 17:39
+App 版本：1.0 (2)
+提交 ID：82364206-cc39-4288-83ae-89d37738dd52
+標題：Guideline 2.1 - Information Needed - New App Submission
+審查原文：https://appstoreconnect.apple.com/apps/6841879455/distribution/reviewsubmissions/details/82364206-cc39-4288-83ae-89d37738dd52
+
+這封信要求補充資訊，未指出具體的閃退步驟、購買失敗或特定功能故障。
+信尾「Prevent Common Issues」是提醒，不能將所有提及條款誤當作 Apple 已確認的拒絕事實。
+Apple 指定把以下六項放進 App Review Information 的 Notes，再重新提交。
+
+二、六項要求與目前缺口
+1. 實體裝置錄影：必須是最新版系統的實機，從啟動 App 開始，完整示範典型流程；有帳號／UGC／付費功能就一併示範相關流程。目前尚未提供符合條件的實機影片。模擬器截圖不能取代本次要求的實機錄影。
+2. 目的與受眾：補述「一般休閒益智玩家，提供方塊拼圖、三消與轉圈配對，適合短時間娛樂與邏輯挑戰」。不宣稱醫療、教育療效或專為兒童。
+3. 設定與主功能操作：已有三款遊戲與簡單／普通、說明、購買及恢復入口。還須說明無需使用者輸入帳密，但 Firebase 會自動建立匿名帳號；完成刪除入口後補上操作步驟。不需要樣本檔案。
+4. 外部服務：完整列出 Firebase Auth（匿名驗證）、Firestore（排行）、Remote Config（遊戲設定）、App Check（App Attest）、Google AdMob（廣告）、Google UMP（地區適用的同意流程）、Apple StoreKit／App Store（免廣告購買與恢復）。沒有發現 App 內呼叫 AI 服務的程式。共用 Match3／GemSpin 是本機套件，不是外部線上服務。
+5. 地區差異：原始碼未發現按國家限制玩法。三款玩法與關卡規則一致；顯示語言依系統語言，內購價格／幣別依 App Store storefront，同意提示與廣告供應可能因地區與狀態不同。不要寫成「全球所有畫面、價格與服務完全相同」。網路服務是否實際可達需測試。
+6. 監管／第三方素材：遊戲沒有金融、醫療等高監管功能。仍須確認動物圖案、Logo、音效等的來源與使用權；有受保護素材時附授權文件。未查到授權文件，不能代為保證所有素材權利。
+
+三、程式與設定另需處理（不是原信已列出的獨立違規裁定）
+A. 自動建立的匿名帳號沒有刪除入口。
+- SquarePuzzle/Services/Services.swift:55 啟動時取得匿名身分。
+- SquarePuzzle/Services/FirebaseServices.swift:128 呼叫 signInAnonymously。
+- SettingsView 沒有刪除帳號入口；原始碼未找到 currentUser.delete 或刪除流程。
+- Apple 官方 FAQ 明確要求自動生成／guest 帳號也能從 App 啟動刪除。
+- 建議設定新增「刪除匿名帳號與線上資料」，確認後由可信任的後端依目前 UID 清除所有版本的單局排行、全破排行、兩款街機排行與 Auth 帳號；不能只刪 Auth 而留下 Firestore，或只清本機。
+- 暫停同步並清除待上傳狀態，避免刪除途中／完成後重傳舊紀錄。使用者選擇再次使用線上排行前，不要立即重新建立帳號。
+- 保留 Apple 免廣告購買權益，不因刪 Firebase 帳號將已購買權益移除。
+- FIREBASE_SETUP.md 範例規則目前禁止 client delete，實作需一併設計後端與權限；不能直接開放任意刪除。
+B. 可自訂的公開暱稱。
+- SettingsView:28 可輸入文字，Ranking.swift:242 會隨成績上傳並公開顯示。
+- 未發現暱稱過濾、檢舉或封鎖介面；不能在審查備註聲稱沒有任何使用者提供的公開文字。
+- 可選：保留自訂暱稱並建立合適的內容管理／檢舉與封鎖機制；或取消公開自訂文字，排行榜只顯示系統產生名稱，並處理舊雲端暱稱。這是依功能對照 UGC 規範的風險判斷，不是本次審查信已判定的 UGC 違規。
+C. App Privacy 後台仍是「不收集資料」，與 Firebase 帳號／排行榜及 AdMob 不符。需依正式封存 App 的 SDK Privacy Report 與廣告設定校正身分連結、用途及追蹤回答。
+D. 新版 App 需上傳新的 build。後台目前仍選 1.0 (2)，本機專案 CURRENT_PROJECT_VERSION 是 1，不能把更新後文案／圖片視為更新了 App 執行檔。下一個 build 必須高於已上傳的最高 build，並選取通過實機驗證的版本。
+E. 之前截圖驗證已發現動物消消在 Duo 的版面裁切問題；新版支援這些版型時，應修正並以實機驗證。這不是 Apple 原信指定的錯誤。
+
+四、實機錄影順序（約 3–5 分鐘，長度是建議）
+1. 開始錄影，再由桌面啟動即將提交的同一版 App；顯示實際主畫面。可在影片前後附裝置型號、OS、App version/build。
+2. 若出現同意提示，正常處理；展示動物拼拼開始前模糊、開始、拖曳／旋轉與一次完成；開啟「？」說明。
+3. 返回主畫面，展示動物消消的交換消除與尋找，再展示動物轉轉的轉動及配對。
+4. 展示簡單／普通切換、退出再繼續、排行榜與設定。
+5. 以 TestFlight／Sandbox 展示免廣告購買入口、商品價格、沙盒購買成功、廣告移除，以及恢復購買。不要使用 Debug 模擬已購買替代真正購買流程；不要錄下密碼或付款個資。
+6. 完成實作後展示匿名帳號／線上資料刪除；若保留 UGC，再展示檢舉與封鎖。
+7. 檢查影片能正常播放，放到 Apple 可免登入存取的網址或審查可接受的附件；將連結、裝置／OS 與 build 填入備註，送審前再用未登入瀏覽器驗證連結。
+
+五、建議執行次序
+先修匿名帳號刪除與決定暱稱方案 → 校正隱私揭露 → 檢查 iPhone／iPad 排版及真正 Sandbox 購買／恢復 → 新 build 上傳 TestFlight → 用同 build 錄實機影片 → 填齊六項 Notes、確認免廣告內購仍在草稿 → 使用者決定重新送審。
+沒有實機錄影、刪除功能及測試證據之前，不應回覆 Apple「全部已修復」。
+
+查閱的官方文件：
+https://developer.apple.com/app-store/review/guidelines/
+https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion
+https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review
+
+本次只查閱、對照與準備方案，未更動遊戲程式、未傳送審查回覆、未重新送審。
+
+2026-12-09 暱稱修正進度：
+已移除設定內的暱稱輸入與修改儲存流程。新名稱固定依玩家識別碼產生；Firestore 讀取時也以文件玩家 ID 產生顯示名稱，忽略舊 nickname 字串。自己的列表與固定底列僅顯示「你／You」，保留名次與成績。舊本機暱稱會清除；成績與內購狀態保留。單元測試及完整 iOS Simulator Debug 編譯通過。尚未上傳新 build，也沒有改寫舊雲端紀錄或已儲存在 App Store Connect 的備註。

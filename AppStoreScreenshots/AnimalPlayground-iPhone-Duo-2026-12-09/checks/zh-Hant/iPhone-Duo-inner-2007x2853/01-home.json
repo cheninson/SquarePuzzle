@@ -1,0 +1,20 @@
+{
+  "leftInset": 0,
+  "pid": 79551,
+  "topInset": 82,
+  "rightInset": 0,
+  "height": 951,
+  "lockedPieces": 0,
+  "timerRunning": false,
+  "awaitingStart": false,
+  "blurRadius": 24,
+  "blurredPieces": 0,
+  "bottomInset": 92,
+  "visiblePreviewPieces": 0,
+  "width": 669,
+  "pieceCount": 0,
+  "checks": [
+    "Current three-game playground UI; real renderer; isolated sample data; no backend or ad requests"
+  ],
+  "blurAlpha": 0.6000000238418579
+}

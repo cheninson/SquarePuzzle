@@ -1,0 +1,7 @@
+系統暱稱變更驗證 — 2026-12-09
+PASS: sh Tests/run-player-profile-tests.sh
+已驗證固定名稱、安全字元、1003 個測試識別碼、移除舊本機暱稱、保留遊戲成績與免廣告權益。
+PASS: 完整 iOS Simulator Debug build，含 Firebase SDK。
+建置日誌：/private/tmp/animal-playground-system-nicknames-build.log
+程式核對：設定不再有暱稱 TextField；兩種排行榜讀取均忽略舊雲端 nickname；自己的排行榜列只顯示本地化「你／You」，其他玩家顯示系統名稱。
+本次未操作線上排行榜資料或 App Store Connect，需新 build 才會生效。

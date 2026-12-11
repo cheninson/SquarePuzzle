@@ -1,0 +1,21 @@
+{
+  "timerRunning": false,
+  "width": 1032,
+  "checks": [
+    "Current three-game playground UI; real renderer; isolated sample data; no backend or ad requests",
+    "Start preview: 3 clear, 7 blurred; Start restores all 10 pieces"
+  ],
+  "lockedPieces": 0,
+  "awaitingStart": true,
+  "height": 1376,
+  "visiblePreviewPieces": 3,
+  "pieceCount": 10,
+  "bottomInset": 78,
+  "rightInset": 0,
+  "blurredPieces": 7,
+  "blurRadius": 24,
+  "blurAlpha": 0.6000000238418579,
+  "topInset": 32,
+  "leftInset": 0,
+  "pid": 79108
+}

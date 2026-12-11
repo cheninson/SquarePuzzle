@@ -1,0 +1,5 @@
+Ad-Free is a non-consumable, one-time purchase, not a subscription.
+Product ID: com.cheninson.SquarePuzzle.fullversion.
+It removes all banner, interstitial, and rewarded ads, including the rewarded-ad requirement for Animal Tiles hints. It does not unlock levels: all three games and all 24 Animal Tiles campaign levels are free without purchase.
+Purchase entry: Ad-Free at the top right of the home or game screen.
+Restore entry: Settings > Restore Purchases, using the Apple account that made the purchase.

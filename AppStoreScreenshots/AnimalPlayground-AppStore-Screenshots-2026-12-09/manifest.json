@@ -1,0 +1,362 @@
+[
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/01-home.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "03e8df0d7d2d579b911ed4949f44dfedd3309d0d05a3dd70f3bed7b0a5e3b2e5",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/01-home.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/02-animal-puzzle.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "b3d0db0cc4c5d4a66c418c5c1caee7b8df5430cd27e941685473e448cc286776",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/02-animal-puzzle.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/03-animal-pop.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d40e23ca155ecb00dfc0ba41dcd997291c2a7d90a7a13b2e46c6b9391a999c00",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/03-animal-pop.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/04-animal-spin.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d4a9d6c8ffd7349a27da48d4dda66f77ebcae0356a93b5ec54810a389cde8fdb",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/04-animal-spin.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/05-puzzle-large.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "9c4a7236998286c0d0403452c9010826e8db866df60500cbf1d95d2d09faf979",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/05-puzzle-large.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/06-puzzle-easy.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "ef085ca0b8d3d54cb7d1d82e6e673259ae7bc81ea60ac40b20326fdaee77ac60",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/06-puzzle-easy.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/07-before-start.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "80b2446152b99125dd53db92106bb7e84a6aa4a4aa496938adfad85a058a959d",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/07-before-start.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/08-level-select.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "0c42ecadc0d71ac1f49246f13babe18c071502515a9b3b06c7def8334d8efc63",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/08-level-select.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/09-history.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "662023a31815a88771cd77b0a6123403eef74daa45bfc5e2d4f8da0aa1c5407b",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/09-history.json"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/10-tutorial.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "ecd1fe39923e2dde490a0a936316a30d379e5c98049ddf2abd609c13e1ed3ae7",
+    "audit": "checks/zh-Hant/iPhone-medium-1206x2622/10-tutorial.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/01-home.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "c455b4f4383ca334c7d9105209aa4a771cadc878a4281485760239dc82e71d2d",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/01-home.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/02-animal-puzzle.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "b982e34ff3d8a6c514f4f8a1d319fafaaeb19a45bbe200df260a025aa3b5a66b",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/02-animal-puzzle.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/03-animal-pop.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d358fd6b2727b9ecf5c38ac9c1a18a4d589e06b57c1d696f43eb2ba5bf81ec3e",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/03-animal-pop.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/04-animal-spin.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "5eb478b3e39e5691189fd9c39d1d9cb2858d34202489ceadaffcde86b19a425b",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/04-animal-spin.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/05-puzzle-large.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "1e27b5fd604b3d4d0413ca305b4417cc9198b7dafdfca9e3c0698744d40dfc1f",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/05-puzzle-large.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/06-puzzle-easy.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "0b6315d192713146c772e74cefbafc298b187e3f0f2c5da61f566707c5bd4867",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/06-puzzle-easy.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/07-before-start.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "09a9ba57ee48f7c2af49182f9c591c27378b99d3a5729a26f57ad496309e106b",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/07-before-start.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/08-level-select.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "efde3168600e225e0c9c336f375cab098c4d95d1a7350c8bd05136d597f9af24",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/08-level-select.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/09-history.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "9c19ec4de1d5f2ee0cd5145ed7a3671264646521af164a1e88088dd677592fbe",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/09-history.json"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/10-tutorial.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "8552f53ed0e72dd7e0c7dc7a5848727b943e49e6bca5b98711c007f868233873",
+    "audit": "checks/zh-Hant/iPad-13-inch-2064x2752/10-tutorial.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/01-home.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "1bf63c48568e661a471d7610ba60050a3d4493a31251f4b200cf1e9ab4805b67",
+    "audit": "checks/en/iPhone-medium-1206x2622/01-home.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/02-animal-puzzle.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "714bae9e25a56561cbecf1fa9b625bd4b9ad44546002b56315b023eab935d15d",
+    "audit": "checks/en/iPhone-medium-1206x2622/02-animal-puzzle.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/03-animal-pop.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "6b7be97cfff9b25bf5fb0c7b44442bd09bc6cd960232f5a6320fcc0b2603a2b8",
+    "audit": "checks/en/iPhone-medium-1206x2622/03-animal-pop.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/04-animal-spin.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "9190fb4e9dad85ba835ad9ef47012b919250c734f25224ca15bc3f9757c7f63a",
+    "audit": "checks/en/iPhone-medium-1206x2622/04-animal-spin.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/05-puzzle-large.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "932facc2b7a2035741d1e40cbe0507d81ea2c0554b391b91905b58557601949d",
+    "audit": "checks/en/iPhone-medium-1206x2622/05-puzzle-large.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/06-puzzle-easy.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d5db40a225c611821000acbe68d053b52926d9e470b9da69a58436d9aa0899a4",
+    "audit": "checks/en/iPhone-medium-1206x2622/06-puzzle-easy.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/07-before-start.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "f7273c3c80f9ad13ec2d9fa57d598f86c20f28575e9dbcef2914c5426645073c",
+    "audit": "checks/en/iPhone-medium-1206x2622/07-before-start.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/08-level-select.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "e9c7f4461acbce89cd83f33417154b42a46c833a2249e48c3fd84a6b71a61c08",
+    "audit": "checks/en/iPhone-medium-1206x2622/08-level-select.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/09-history.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "befbdcfad01675b0c9404fa86f4892f01e14d9c23c1c3975207741edcd3b0ced",
+    "audit": "checks/en/iPhone-medium-1206x2622/09-history.json"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/10-tutorial.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "f49634c19e2170dcd977855a5ea2d0ba9dd95de72942b71f5c510bdc098e3cec",
+    "audit": "checks/en/iPhone-medium-1206x2622/10-tutorial.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/01-home.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "61baa5d9885078a25c08f3705425f6dd5456fd4890f4cfc322fb8f5156f5f916",
+    "audit": "checks/en/iPad-13-inch-2064x2752/01-home.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/02-animal-puzzle.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "2b09d31d55e8d07ec5e4794fbeffc00d95b105a6d6a3f3fa87673075edbd3036",
+    "audit": "checks/en/iPad-13-inch-2064x2752/02-animal-puzzle.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/03-animal-pop.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "27a29d284706000585f1619941ee309e0c3808d8ead131f8f85f4da3ecea053a",
+    "audit": "checks/en/iPad-13-inch-2064x2752/03-animal-pop.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/04-animal-spin.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "cd9fdf7f29ddee779cae4c55338b3f40294a22714af376ec68c71b7063f22840",
+    "audit": "checks/en/iPad-13-inch-2064x2752/04-animal-spin.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/05-puzzle-large.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "228325c7953a897fb4447033f9141bace6fe47586b4c4e0922910f0a366e2e88",
+    "audit": "checks/en/iPad-13-inch-2064x2752/05-puzzle-large.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/06-puzzle-easy.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "64dd7982e7ca06ef7bcc9aa7fa4520e55f1e4114d0bf0fa46fc41af03ea83b53",
+    "audit": "checks/en/iPad-13-inch-2064x2752/06-puzzle-easy.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/07-before-start.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "9300c26aeff93f2818f5f6620509a4621f02930ae09e92dce997f5aef8a3d998",
+    "audit": "checks/en/iPad-13-inch-2064x2752/07-before-start.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/08-level-select.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "7f56b896c75e561791ece182c2b4c2c14f7b4d19761a8e46311dcd28ecf38fa9",
+    "audit": "checks/en/iPad-13-inch-2064x2752/08-level-select.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/09-history.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "d3deac69bc8a2d5d57a124d3f796e2493f8d7bcd8c184e0e169e69b580b3c74f",
+    "audit": "checks/en/iPad-13-inch-2064x2752/09-history.json"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/10-tutorial.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "9dd8513e0599e3ff11b6a6e574045f3ecea29f44f5f223f39ec3a8701153d8e0",
+    "audit": "checks/en/iPad-13-inch-2064x2752/10-tutorial.json"
+  }
+]

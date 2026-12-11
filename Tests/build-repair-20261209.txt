@@ -1,0 +1,21 @@
+Build 修復驗證 — 2026-12-09
+
+原因：Xcode 原工作區的 SourcePackages/artifacts 缺少 FirebaseFirestoreInternal、absl、grpc、grpcpp、openssl_grpc 等 XCFramework，且已開啟的 Xcode 工作區仍保留先前的套件狀態。
+
+處理：
+1. 在 Xcode 實際使用的 DerivedData 目錄執行 xcodebuild -resolvePackageDependencies，重新解析既有版本。
+2. 確認 workspace-state.json 列出的 11 個二進位套件都存在。
+3. 在 Xcode 執行 File → Packages → Resolve Package Versions，刷新工作區套件狀態。
+4. 重新 Build。
+
+驗證：
+PASS：iOS Simulator Debug CLI build。
+PASS：原 DerivedData 目錄的 iphoneos Debug CLI build（CODE_SIGNING_ALLOWED=NO）。
+PASS：Xcode 視窗對原目的裝置 Aaron 15promax 的實際 Build，顯示 Build Succeeded（2026-12-09 14:20）。
+
+日誌：
+/private/tmp/animal-playground-build-fix-debug.log
+/private/tmp/animal-playground-package-repair.log
+/private/tmp/animal-playground-build-fix-iphoneos.log
+
+未變更遊戲功能或 SDK 版本；README 已加入套件快取缺失的處理方式。

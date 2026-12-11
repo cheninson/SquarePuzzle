@@ -1,0 +1,5 @@
+Welcome to Animal Playground, with Animal Tiles, Animal Pop, and Animal Spin in one app.
+• A new home screen and 15 animal friends.
+• Easy and Normal modes with saved progress in all three games.
+• Illustrated instructions in each game.
+• Updated Animal Tiles pre-start blur and hint timing explanations.

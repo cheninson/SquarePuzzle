@@ -1,0 +1,11 @@
+Animal Playground contains three games: Animal Tiles, Animal Pop, and Animal Spin.
+No manual registration, password, or review account is required. Firebase Authentication creates an anonymous user ID for online leaderboards. Leaderboard names are fixed and system-generated; users cannot enter or edit them. The local player sees only "You" in their own leaderboard rows.
+
+1. From the home screen, select a game. Easy and Normal can be selected from the difficulty control or Settings. Each game has illustrated instructions via the top-right question-mark button.
+2. Animal Tiles has 24 free campaign levels from 5×5 to 10×10. Start reveals blurred pieces and begins timing. Easy uses fixed orientations; Normal permits rotation. The first-launch tutorial, level selection, and History are available.
+3. Animal Pop swaps adjacent animals to match three or more. Animal Spin rotates the highlighted ring to match two neighboring animals. Easy is untimed; Normal is timed.
+4. Online rankings require a network connection. Only Normal scores qualify. Animal Tiles practice and History replays do not update online rankings.
+5. The app contains banner, interstitial, and rewarded ads. Animal Tiles hints use rewarded ads. The optional Ad-Free purchase is a non-consumable, not a subscription; all games and campaign levels are accessible without purchasing.
+6. To test the purchase, tap Ad-Free at the top right of the home or game screen. Product ID: com.cheninson.SquarePuzzle.fullversion. After purchase, ads are removed, including the rewarded-ad requirement for hints. Restore Purchases is in Settings.
+7. Games save unfinished runs locally. There is no cross-device saved-game sync.
+8. Debug-only purchase simulation and game test controls are excluded from release builds.

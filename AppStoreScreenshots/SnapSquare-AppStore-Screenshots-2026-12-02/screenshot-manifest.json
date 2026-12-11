@@ -1,0 +1,242 @@
+[
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/01-gameplay.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "2c1f1daa92ce26ecdc241b33e5be4d5ded63cee6a6aa7866bf9a68de32039a0c"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/02-hard-challenge.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "f1c35e8b9d7b83d5fe517eb27cfa7ed0b0da97c57f67520535244e166c1c0e12"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/03-relaxed-mode.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "c22b1af46683cf177595269505ef5a4f727d39b34104a8678061a3ed76419308"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/04-level-select.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "9a8f7c27ff4be1bc61f9f4dd563adce4973d9e124ee4a9ce68ff848772b36469"
+  },
+  {
+    "file": "zh-Hant/iPhone-medium-1206x2622/05-home.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "ab0ed65e1e464fef3ef8866594638c88eb7b6b45801c933d44650fb648ca14a3"
+  },
+  {
+    "file": "zh-Hant/iPhone-large-1320x2868/01-gameplay.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "4ece72221eb9c73b14bb6b0b4134dd039ac063dacaf90ef9b8fffa76f1935859"
+  },
+  {
+    "file": "zh-Hant/iPhone-large-1320x2868/02-hard-challenge.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "3cc8720af8d08e0a2f4245705034173c0104930890d0887eecfc25e4571aaa10"
+  },
+  {
+    "file": "zh-Hant/iPhone-large-1320x2868/03-relaxed-mode.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "37a6899f4a259bb2e9b28fd83e1cb470c2a8c60824a182cf4c3e1cd966337784"
+  },
+  {
+    "file": "zh-Hant/iPhone-large-1320x2868/04-level-select.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "e06420fbd6698f105c8e4616553ca3c055a7421da9af2a62dce6fb11232de7e7"
+  },
+  {
+    "file": "zh-Hant/iPhone-large-1320x2868/05-home.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "2c5c10338cfa196374bccaa7c380f73e7e87d0c7342378c05ba21a77366be993"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/01-gameplay.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "24cb70616b6edb159a57a087e88b81fd613f4d5cd6ba41e9778265be13f151b9"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/02-hard-challenge.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "3951e898e609b9f977cc69d44cfb33880ebfebf9111f7fb4a42282152dd2248a"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/03-relaxed-mode.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "a7953e9f4c8bac751ea4d873eb216f8ee381fb4114e4159820fcde9a8b467259"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/04-level-select.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "774e7fc2abbde33eacb2fd68d69af0ab9cba1ad9db67dcf16848a50ed12eb3a7"
+  },
+  {
+    "file": "zh-Hant/iPad-13-inch-2064x2752/05-home.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "267d9045546bd2e4f848e36d7daf0274e11c0d49ad220951d37c88dde78183c7"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/01-gameplay.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "76799515bf94ad2938b37c15557c9a9079160e7c5cc19dd13e2cfae4ad87d22d"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/02-hard-challenge.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "94f73d4de531bfe75c5486077e37ee75eb541b81ff57288e8589968a6b041dbc"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/03-relaxed-mode.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "7bef398c1b624eb79731bda330ce2af0b637f635bb88cde7e2353c98c45c589a"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/04-level-select.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "7907ff1ba0cb174d80017d8e78cb34657f21dcc84552a149aacaf671853f2e4c"
+  },
+  {
+    "file": "en/iPhone-medium-1206x2622/05-home.png",
+    "width": 1206,
+    "height": 2622,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "97b982131259b884567905975456af841682d39834253a3af3980d710a07d577"
+  },
+  {
+    "file": "en/iPhone-large-1320x2868/01-gameplay.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "ba6fe7bdb8f74723675f8f4344625c7e3c06d659cb4adb0a487fcad46b95063a"
+  },
+  {
+    "file": "en/iPhone-large-1320x2868/02-hard-challenge.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "0f2cf2887b7a0817c06f91c94d33a81efbc608b8717f3d52320f4d002f62b1c2"
+  },
+  {
+    "file": "en/iPhone-large-1320x2868/03-relaxed-mode.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "61c88ef6ee457c6b54b5370849dc24d1f43b263d14ee01f3721ca96f6590b994"
+  },
+  {
+    "file": "en/iPhone-large-1320x2868/04-level-select.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "471db8f8a5c7fb8c11aff96a111fbcc66cf52896d083726b19d1cda2b5ef2e51"
+  },
+  {
+    "file": "en/iPhone-large-1320x2868/05-home.png",
+    "width": 1320,
+    "height": 2868,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "34de308efe331f4546e868b1e4cd4d8a489654e5686f9a8b2b0189aee2718dee"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/01-gameplay.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "eb823ea841459fc16e3212a174bc0782f03a30b99d3e5c824a6b8954adbe1c8b"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/02-hard-challenge.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "a80b1b9f92155d8f650d8b74a47f044a1c4495d30988160e7a7feace0a6a76d7"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/03-relaxed-mode.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "6fd7aedde1d1b2cc3698e3e6ce9c4dac6af8c3e9f2cf2b023eb80ddbb0f813f2"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/04-level-select.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "5e7e96c991d832d5102f0a60aab01b0cfa823a746acbe0ee67fc9ef15502e6d5"
+  },
+  {
+    "file": "en/iPad-13-inch-2064x2752/05-home.png",
+    "width": 2064,
+    "height": 2752,
+    "format": "8-bit RGB PNG",
+    "alpha": false,
+    "sha256": "948f976549c9814b5e94822197f7bfb0021e75dc0867921a579c6bd1229907ce"
+  }
+]

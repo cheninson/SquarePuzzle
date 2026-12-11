@@ -1,0 +1,60 @@
+{
+  "app_id": "6841879455",
+  "bundle_id": "com.cheninson.SquarePuzzle",
+  "version": "1.0",
+  "date": "2026-12-09",
+  "saved": {
+    "localizations": [
+      "en-US",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "fields": [
+      "name",
+      "subtitle",
+      "promotional_text",
+      "description",
+      "keywords",
+      "support_url",
+      "marketing_url",
+      "privacy_policy_url"
+    ],
+    "copyright": "2026 Chen Jen Hsien",
+    "review_notes": true,
+    "categories": [
+      "Games",
+      "Puzzle",
+      "Casual"
+    ],
+    "iap": {
+      "product_id": "com.cheninson.SquarePuzzle.fullversion",
+      "apple_id": "6842779946",
+      "reference_name": "Animal Playground Ad-Free",
+      "localizations": [
+        "en-US",
+        "zh-Hant",
+        "zh-Hans"
+      ],
+      "display_names_and_descriptions_verified_after_reload": true,
+      "review_notes_updated": true,
+      "added_back_to_submission_draft": true,
+      "submitted_for_review": false
+    }
+  },
+  "submitted_for_review": false,
+  "original_version_status": "Rejected",
+  "existing_build": "1.0 (2)",
+  "pending": [
+    {
+      "item": "App Privacy data disclosure",
+      "reason": "Existing published declaration says Data Not Collected. Current app uses Firebase identifiers/leaderboards and AdMob; SDK data disclosures and advertising settings must be reconciled before submission. No speculative questionnaire answers entered."
+    },
+    {
+      "item": "Nickname review notes for next build",
+      "reason": "Code and local review-notes.txt now describe fixed system-generated names with own name hidden. Existing App Store Connect notes refer to editable nicknames and must be refreshed when selecting the new build."
+    }
+  ],
+  "name_adjustment": "Original English and Traditional Chinese short names were unavailable. Saved descriptive names in metadata.json instead.",
+  "privacy_language_review": "Auto-review rejected pointing zh-Hans to zh-Hant policy. Resolved by deploying and verifying dedicated zh-Hans support/privacy pages; corresponding URLs saved.",
+  "iap_unlock_resolution": "User removed IAP from review draft. Updated existing product text and saved, verified after reload, then added back to submission draft without submitting."
+}

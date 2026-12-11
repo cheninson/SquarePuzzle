@@ -1,0 +1,71 @@
+名稱
+Animal Playground: Puzzle Trio
+
+副標題
+Block puzzles, match 3 & pairs
+
+宣傳文字
+Meet 15 animal friends in three puzzle games! Fit blocks, swap to match three, or spin rings to find pairs. Relax in Easy or chase your best time and score in Normal.
+
+關鍵字
+puzzle,blocks,match3,pairs,rotate,logic,casual,relaxing,cute,brain,spatial,leaderboard
+
+描述
+Cute friends. Three ways to play.
+
+Animal Playground brings three puzzle games into one cozy space. Fit blocks into a square, swap animals to make matches, or spin rings to find pairs. Meet 15 animal friends and choose a game to suit your mood.
+
+ANIMAL TILES — FIND THE PERFECT FIT
+Drag shaped pieces onto the board and fill the square without gaps or overlaps. Play through 24 campaign levels, from 5×5 to 10×10.
+• Easy: fixed piece orientations, no rotation, and time to think.
+• Normal: rotate pieces and challenge your completion time.
+• Before you begin, only a few pieces are clear. Tap Start to reveal the rest and start the clock.
+• Hints show where some pieces belong. In Normal mode, the hint time penalty decreases as you play.
+• Includes a tutorial, level-select practice, and replays of your last 10 rounds.
+
+ANIMAL POP — SWAP, MATCH, AND COLLECT
+Swap animals with their neighbors up, down, left, or right. Line up three or more matching animals in a row or column to clear them. Each level features six animal types and collection goals.
+• Easy: no countdown and unlimited Search uses.
+• Normal: race the clock, use Search up to three times per run, and aim for a higher score.
+
+ANIMAL SPIN — TURN A RING, FIND A PAIR
+Drag along the highlighted ring to bring matching animals together. Two matching neighbors make a pair. Play with three rings and 12 animal types selected from the 15 friends. The active ring changes after each turn.
+• Meet each animal's collection goal to advance.
+• Easy: untimed play for a relaxed session.
+• Normal: a timed challenge to build your score.
+
+PLAY AT YOUR OWN PACE
+• Easy and Normal modes in all three games, with separate saved progress.
+• Continue an unfinished game or start a new one.
+• Illustrated instructions from the question-mark button in each game.
+• Light, dark, or system appearance, plus sound and haptic settings.
+• Made for iPhone and iPad, in English, Traditional Chinese, and Simplified Chinese.
+
+SEE HOW YOU STACK UP
+Normal mode qualifies for online leaderboards. Animal Tiles compares campaign completion and single-level best times. Animal Pop and Animal Spin each compare their own best scores. Easy mode stays off the leaderboards, as do Animal Tiles practice and History replays. Online leaderboards need an internet connection.
+
+All three games are free to play, including all 24 Animal Tiles campaign levels. The app contains ads, and Animal Tiles hints require a rewarded ad. An optional, one-time Ad-Free purchase removes all ads and the need to watch ads for hints. Ad-Free is not a subscription.
+
+Start with a little challenge. Stay for the cute company.
+
+此版本的新功能（更新版使用；首次上架不需）
+Welcome to Animal Playground, with Animal Tiles, Animal Pop, and Animal Spin in one app.
+• A new home screen and 15 animal friends.
+• Easy and Normal modes with saved progress in all three games.
+• Illustrated instructions in each game.
+• Updated Animal Tiles pre-start blur and hint timing explanations.
+
+免廣告內購名稱
+Ad-Free
+
+免廣告內購描述
+Remove all ads, including ads for hints.
+
+行銷 URL
+https://squrepuzzle-animal-playground.web.app/en.html
+
+支援 URL
+https://squrepuzzle-animal-playground.web.app/support-en.html
+
+隱私權政策 URL
+https://squrepuzzle-animal-playground.web.app/privacy-en.html

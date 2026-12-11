@@ -1,0 +1,22 @@
+動物遊樂園 App Store 資料 — 2026-12-09
+版權：2026 Chen Jen Hsien
+Bundle ID：com.cheninson.SquarePuzzle；目前專案版本 1.0／build 1。
+主要分類建議：遊戲（Games）；遊戲子分類：益智（Puzzle）、休閒（Casual）。
+三語文案在各語言的 AppStore-Ready-to-Paste.txt；審查備註在 review-notes.txt。
+內購：非消耗型，產品 ID com.cheninson.SquarePuzzle.fullversion。名稱與描述在各語言 iap_name／iap_description.txt。
+不填寫或更改價格；未送出 App 審查或內購審查。首次上架不需要「此版本的新功能」。
+審查聯絡人姓名可用 Chen Jen Hsien、電子郵件 cheninson@gmail.com；電話需使用本人可聯絡的號碼，不杜撰。
+App 隱私問卷不能選「不收集資料」：目前有 Firebase 識別碼／暱稱／排行榜遊戲成績與 AdMob SDK。
+Firebase 使用者 ID、暱稱與成績彼此連結，用於 App 功能；不應宣稱全部資料都與使用者無關。
+AdMob 可能涉及概略位置、裝置識別碼、廣告與互動資料、診斷資料；應依實際封存版本的 SDK Privacy Report、同意與廣告設定逐項確認用途、身分連結與追蹤。
+目前原始碼未發現 ATT 授權請求，不可僅憑 UMP 或匿名登入就填「不追蹤」。追蹤問題需要確認正式廣告設定。
+年齡分級由 App Store 問卷產生，不預先宣稱 4+；一般益智內容，沒有聊天、暴力、賭博或抽獎功能。公開排行榜只顯示系統產生的固定名稱，自己的名稱不顯示。
+不將 App 標記為兒童類別，除非另行完成適用要求與設定。
+未宣稱 VoiceOver 等無障礙支援；需經實測才能勾選。
+
+規格參考（2026-12-09 查閱）：
+https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/
+https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/
+https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information/
+https://developer.apple.com/app-store/app-privacy-details/
+https://developers.google.com/admob/ios/privacy/data-disclosure

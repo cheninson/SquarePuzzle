@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "site": "squrepuzzle-animal-playground",
+    "public": "animal-tiles",
+    "ignore": ["**/.*", "**/node_modules/**", "README.txt", "verification.txt", "asset-manifest.json"],
+    "headers": [
+      {"source": "**/*.html", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
+      {"source": "**", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}]}
+    ],
+    "redirects": [
+      {"source": "/support", "destination": "/support.html", "type": 301},
+      {"source": "/privacy", "destination": "/privacy.html", "type": 301}
+    ]
+  }
+}

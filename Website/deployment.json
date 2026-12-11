@@ -1,0 +1,80 @@
+{
+  "project": "squrepuzzle",
+  "site": "squrepuzzle-animal-playground",
+  "url": "https://squrepuzzle-animal-playground.web.app",
+  "hostingVersion": "e27ae6f93e8d42c6",
+  "deployedDate": "2026-12-09",
+  "verification": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 13220
+    },
+    {
+      "path": "/en.html",
+      "status": 200,
+      "bytes": 13060
+    },
+    {
+      "path": "/support.html",
+      "status": 200,
+      "bytes": 3070
+    },
+    {
+      "path": "/support-en.html",
+      "status": 200,
+      "bytes": 3235
+    },
+    {
+      "path": "/privacy.html",
+      "status": 200,
+      "bytes": 4809
+    },
+    {
+      "path": "/privacy-en.html",
+      "status": 200,
+      "bytes": 5157
+    },
+    {
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 6676
+    },
+    {
+      "path": "/gallery.js",
+      "status": 200,
+      "bytes": 1702
+    },
+    {
+      "path": "/assets/icon.png",
+      "status": 200,
+      "bytes": 1157753
+    },
+    {
+      "path": "/assets/screenshots/en/duo-inner/01-home.png",
+      "status": 200,
+      "bytes": 1751920
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "bytes": 3070
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "bytes": 4809
+    },
+    {
+      "path": "/privacy-zh-Hans.html",
+      "status": 200,
+      "language": "zh-Hans"
+    },
+    {
+      "path": "/support-zh-Hans.html",
+      "status": 200,
+      "language": "zh-Hans"
+    }
+  ],
+  "originalSiteUnchanged": true
+}

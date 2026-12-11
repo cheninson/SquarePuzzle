@@ -1,0 +1,205 @@
+{
+  "updated": "2026-12-09",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 1158,
+      "sha256": "5b835bed8fe450f60930a3e1e82b53c592360a5d0977c5cd40ae5048652a61d9"
+    },
+    {
+      "path": "assets/hero.png",
+      "bytes": 1729393,
+      "sha256": "d996aa8346fdf35d8a158dc55e76ff9496bbd87c4a617fe956d7661c33423d67"
+    },
+    {
+      "path": "assets/icon.png",
+      "bytes": 1157753,
+      "sha256": "f1083167284435b8cd909da399511a8d7c2c5791d57f3f498a13061e0a2d0dec"
+    },
+    {
+      "path": "assets/screenshots/en/duo-inner/01-home.png",
+      "bytes": 1751920,
+      "sha256": "a66f6282edf77847ab2ce96ba4fecf30dc08ecfb8a5e5057c2626de40349aada"
+    },
+    {
+      "path": "assets/screenshots/en/duo-inner/02-animal-puzzle.png",
+      "bytes": 488381,
+      "sha256": "2469d10b70648017a2747e7b145e23c246475f4474a9c697cefef7f61839aebe"
+    },
+    {
+      "path": "assets/screenshots/en/duo-outer/01-home.png",
+      "bytes": 1037034,
+      "sha256": "a420de47bd131da3fb0ba9e8fdcef2da7a47c662a33354cb98e6730585984c10"
+    },
+    {
+      "path": "assets/screenshots/en/duo-outer/02-animal-puzzle.png",
+      "bytes": 359071,
+      "sha256": "beffd793d6234c10b8ab289a4af4b7394e55d8cf5723c6d6a0e4afc6216b7fae"
+    },
+    {
+      "path": "assets/screenshots/en/ipad/01-home.png",
+      "bytes": 1523372,
+      "sha256": "61baa5d9885078a25c08f3705425f6dd5456fd4890f4cfc322fb8f5156f5f916"
+    },
+    {
+      "path": "assets/screenshots/en/ipad/02-animal-puzzle.png",
+      "bytes": 552354,
+      "sha256": "2b09d31d55e8d07ec5e4794fbeffc00d95b105a6d6a3f3fa87673075edbd3036"
+    },
+    {
+      "path": "assets/screenshots/en/ipad/04-animal-spin.png",
+      "bytes": 1741920,
+      "sha256": "cd9fdf7f29ddee779cae4c55338b3f40294a22714af376ec68c71b7063f22840"
+    },
+    {
+      "path": "assets/screenshots/en/iphone/01-home.png",
+      "bytes": 1197224,
+      "sha256": "1bf63c48568e661a471d7610ba60050a3d4493a31251f4b200cf1e9ab4805b67"
+    },
+    {
+      "path": "assets/screenshots/en/iphone/02-animal-puzzle.png",
+      "bytes": 369629,
+      "sha256": "714bae9e25a56561cbecf1fa9b625bd4b9ad44546002b56315b023eab935d15d"
+    },
+    {
+      "path": "assets/screenshots/en/iphone/03-animal-pop.png",
+      "bytes": 674441,
+      "sha256": "6b7be97cfff9b25bf5fb0c7b44442bd09bc6cd960232f5a6320fcc0b2603a2b8"
+    },
+    {
+      "path": "assets/screenshots/en/iphone/04-animal-spin.png",
+      "bytes": 1369682,
+      "sha256": "9190fb4e9dad85ba835ad9ef47012b919250c734f25224ca15bc3f9757c7f63a"
+    },
+    {
+      "path": "assets/screenshots/en/iphone/07-before-start.png",
+      "bytes": 452750,
+      "sha256": "f7273c3c80f9ad13ec2d9fa57d598f86c20f28575e9dbcef2914c5426645073c"
+    },
+    {
+      "path": "assets/screenshots/en/iphone/08-level-select.png",
+      "bytes": 278310,
+      "sha256": "e9c7f4461acbce89cd83f33417154b42a46c833a2249e48c3fd84a6b71a61c08"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/duo-inner/01-home.png",
+      "bytes": 1780340,
+      "sha256": "042f949f1fed03560a3b5a5018d4feb916d7c746c00ec6902bcccea1efe4ba1b"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/duo-inner/02-animal-puzzle.png",
+      "bytes": 496605,
+      "sha256": "cf3687801118bc1edea304a27a13f78999d78284827f4cc5857a0a73f5351c5f"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/duo-outer/01-home.png",
+      "bytes": 1071675,
+      "sha256": "39d91765b694b3e730a44b97105b9af9f8fbc9c27c338440962e57f89cdda526"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/duo-outer/02-animal-puzzle.png",
+      "bytes": 366303,
+      "sha256": "80677c9e6bf08c0ca148806b4d6ce2bc30f487b718ef092a80113d25fed6afc2"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/ipad/01-home.png",
+      "bytes": 1535758,
+      "sha256": "c455b4f4383ca334c7d9105209aa4a771cadc878a4281485760239dc82e71d2d"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/ipad/02-animal-puzzle.png",
+      "bytes": 531310,
+      "sha256": "b982e34ff3d8a6c514f4f8a1d319fafaaeb19a45bbe200df260a025aa3b5a66b"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/ipad/04-animal-spin.png",
+      "bytes": 1516012,
+      "sha256": "5eb478b3e39e5691189fd9c39d1d9cb2858d34202489ceadaffcde86b19a425b"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/iphone/01-home.png",
+      "bytes": 1227982,
+      "sha256": "03e8df0d7d2d579b911ed4949f44dfedd3309d0d05a3dd70f3bed7b0a5e3b2e5"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/iphone/02-animal-puzzle.png",
+      "bytes": 386224,
+      "sha256": "b3d0db0cc4c5d4a66c418c5c1caee7b8df5430cd27e941685473e448cc286776"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/iphone/03-animal-pop.png",
+      "bytes": 690442,
+      "sha256": "d40e23ca155ecb00dfc0ba41dcd997291c2a7d90a7a13b2e46c6b9391a999c00"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/iphone/04-animal-spin.png",
+      "bytes": 1456752,
+      "sha256": "d4a9d6c8ffd7349a27da48d4dda66f77ebcae0356a93b5ec54810a389cde8fdb"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/iphone/07-before-start.png",
+      "bytes": 482879,
+      "sha256": "80b2446152b99125dd53db92106bb7e84a6aa4a4aa496938adfad85a058a959d"
+    },
+    {
+      "path": "assets/screenshots/zh-Hant/iphone/08-level-select.png",
+      "bytes": 268204,
+      "sha256": "0c42ecadc0d71ac1f49246f13babe18c071502515a9b3b06c7def8334d8efc63"
+    },
+    {
+      "path": "en.html",
+      "bytes": 13060,
+      "sha256": "911ba84b8f13370c4fce805379488dbea6337fead9591955be24954b91d1340b"
+    },
+    {
+      "path": "gallery.js",
+      "bytes": 1702,
+      "sha256": "a4ff518db83e29abbc74da6a937577d4285c6db1ef486f6ac3e1955e75ff1661"
+    },
+    {
+      "path": "index.html",
+      "bytes": 13220,
+      "sha256": "d94d5538f73bdfd8838ee2a24197dfe5fb5a08536c7dca48471057a3a16df3ef"
+    },
+    {
+      "path": "privacy-en.html",
+      "bytes": 5157,
+      "sha256": "f51b600f7ce613388656d1db01c63de0c478d38d7c82e228efd7f24ab6f5b35c"
+    },
+    {
+      "path": "privacy-zh-Hans.html",
+      "bytes": 4843,
+      "sha256": "18646ff50481166be4c283ebd08aaae778a4b5a159c00b9fc4bcfb21861026c5"
+    },
+    {
+      "path": "privacy.html",
+      "bytes": 4809,
+      "sha256": "2d572f403f84185fbd78cad90f6a55e466a3380a3b099e8a111b2089eeec10a2"
+    },
+    {
+      "path": "style.css",
+      "bytes": 6676,
+      "sha256": "6769c7f08c9799a794eb04536a2cbf3359a4488b9b3cd872fe97f76ddf9f5502"
+    },
+    {
+      "path": "support-en.html",
+      "bytes": 3235,
+      "sha256": "ffa4a0a81bc6f908484460adcc7e63b516a9dd44c06c2251536ee1b6dd1f1ca4"
+    },
+    {
+      "path": "support-zh-Hans.html",
+      "bytes": 3095,
+      "sha256": "385860af6f9b7c93e34380e16e8cccd56aca80719830d3e83817c4d5b0ad2650"
+    },
+    {
+      "path": "support.html",
+      "bytes": 3070,
+      "sha256": "798c0ebb898593b9219076a8f8f98de304edb7bd8b51ccf66337e9ccd09217ba"
+    },
+    {
+      "path": "verification.txt",
+      "bytes": 287,
+      "sha256": "8ceba6bc06cf5ba7e945f6d6bbb20088c580c61168431f4153faa7174674039a"
+    }
+  ]
+}

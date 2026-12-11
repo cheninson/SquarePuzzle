@@ -1,0 +1,3 @@
+2026-12-09：已部署到 https://squrepuzzle-animal-playground.web.app
+中英文介紹、支援與隱私政策、圖庫資產與轉址 HTTP 200。原 squrepuzzle.web.app 首頁 SHA-256 未變。
+前次已驗證手機版寬度與圖庫切換，本次補上支援與隱私政策連結。

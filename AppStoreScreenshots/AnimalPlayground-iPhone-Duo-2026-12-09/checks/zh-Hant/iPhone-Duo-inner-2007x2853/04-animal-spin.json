@@ -1,0 +1,11 @@
+{
+  "bottomInset": 34,
+  "width": 669,
+  "height": 951,
+  "arcade": "spin",
+  "checks": [
+    "Current production arcade controller; isolated bundle; timer held for screenshot"
+  ],
+  "pid": 79662,
+  "topInset": 82
+}

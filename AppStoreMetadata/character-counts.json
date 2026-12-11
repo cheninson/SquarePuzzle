@@ -1,0 +1,140 @@
+{
+  "zh-Hant": {
+    "name": {
+      "characters": 12,
+      "bytes": 36
+    },
+    "subtitle": {
+      "characters": 19,
+      "bytes": 57
+    },
+    "promotional_text": {
+      "characters": 64,
+      "bytes": 184
+    },
+    "keywords": {
+      "characters": 29,
+      "bytes": 69
+    },
+    "description": {
+      "characters": 964,
+      "bytes": 2678
+    },
+    "whats_new": {
+      "characters": 110,
+      "bytes": 306
+    },
+    "iap_name": {
+      "characters": 3,
+      "bytes": 9
+    },
+    "iap_description": {
+      "characters": 21,
+      "bytes": 63
+    },
+    "marketing_url": {
+      "characters": 46,
+      "bytes": 46
+    },
+    "support_url": {
+      "characters": 58,
+      "bytes": 58
+    },
+    "privacy_policy_url": {
+      "characters": 58,
+      "bytes": 58
+    }
+  },
+  "en": {
+    "name": {
+      "characters": 30,
+      "bytes": 30
+    },
+    "subtitle": {
+      "characters": 30,
+      "bytes": 30
+    },
+    "promotional_text": {
+      "characters": 166,
+      "bytes": 166
+    },
+    "keywords": {
+      "characters": 86,
+      "bytes": 86
+    },
+    "description": {
+      "characters": 2633,
+      "bytes": 2671
+    },
+    "whats_new": {
+      "characters": 304,
+      "bytes": 312
+    },
+    "iap_name": {
+      "characters": 7,
+      "bytes": 7
+    },
+    "iap_description": {
+      "characters": 40,
+      "bytes": 40
+    },
+    "marketing_url": {
+      "characters": 53,
+      "bytes": 53
+    },
+    "support_url": {
+      "characters": 61,
+      "bytes": 61
+    },
+    "privacy_policy_url": {
+      "characters": 61,
+      "bytes": 61
+    }
+  },
+  "zh-Hans": {
+    "name": {
+      "characters": 12,
+      "bytes": 36
+    },
+    "subtitle": {
+      "characters": 19,
+      "bytes": 57
+    },
+    "promotional_text": {
+      "characters": 64,
+      "bytes": 184
+    },
+    "keywords": {
+      "characters": 29,
+      "bytes": 69
+    },
+    "description": {
+      "characters": 963,
+      "bytes": 2675
+    },
+    "whats_new": {
+      "characters": 110,
+      "bytes": 306
+    },
+    "iap_name": {
+      "characters": 3,
+      "bytes": 9
+    },
+    "iap_description": {
+      "characters": 21,
+      "bytes": 63
+    },
+    "marketing_url": {
+      "characters": 46,
+      "bytes": 46
+    },
+    "support_url": {
+      "characters": 66,
+      "bytes": 66
+    },
+    "privacy_policy_url": {
+      "characters": 66,
+      "bytes": 66
+    }
+  }
+}

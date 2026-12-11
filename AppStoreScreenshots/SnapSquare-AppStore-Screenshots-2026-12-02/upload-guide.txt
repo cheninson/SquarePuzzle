@@ -1,0 +1,38 @@
+SnapSquare / 恰好成方 — App Store 截圖
+
+檔案整理
+zh-Hant：繁體中文商店頁面。
+en：英文商店頁面。
+每種語言包含以下三組裝置，每組五張，共三十張正式截圖：
+
+iPhone-medium-1206x2622：iPhone Dynamic Island medium display。
+iPhone-large-1320x2868：iPhone Dynamic Island large display，作為額外尺寸。
+iPad-13-inch-2064x2752：13 吋 iPad。
+
+建議上傳順序
+01-gameplay：普通模式 7×7，展示拖放拼圖的實際玩法。
+02-hard-challenge：困難模式 8×8，展示更多板塊的挑戰。
+03-relaxed-mode：簡單模式 5×5，展示不計時的輕鬆玩法。
+04-level-select：關卡選擇與不同棋盤尺寸。
+05-home：SnapSquare 品牌主畫面。
+
+上傳方式
+先選 App Store Connect 的語言，再將相同語言、相同裝置資料夾內的五張 PNG 上傳至對應顯示尺寸。
+總覽 overview-*.png 與 preview.png 只供挑選、檢視，不是正式上傳圖片。
+
+檔案規格
+正式截圖皆為原生像素尺寸、直向、sRGB、8-bit RGB PNG，無透明通道。
+截圖直接使用遊戲原本的 SpriteKit 場景與介面，示範盤面皆可拼成完整方形。
+為避免遮蔽玩法，獨立截圖環境不請求廣告、不連線後端，也不顯示教學與開發診斷。
+正式專案與原有玩家存檔未修改。畫面上的關卡進度與時間為示範資料。
+
+規格核對（2026-12-02）
+https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+Apple 目前要求 iPhone Dynamic Island medium display 與支援 iPad 時的 13 吋 iPad 截圖。
+
+重製工具
+../tools/prepare_capture.py：在 /private/tmp/SnapSquareStoreCapture 建立獨立截圖用副本。
+../tools/CaptureScene.swift：只用於該副本的示範盤面與完成渲染檢查。
+../tools/capture_images.py：分語言、分裝置擷取並驗證截圖。
+../tools/opaque-png.swift：保留原生尺寸，匯出無透明通道 PNG。
+../tools/make_overview.swift：產生僅供檢視的總覽。

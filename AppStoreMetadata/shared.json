@@ -1,0 +1,16 @@
+{
+  "bundle_id": "com.cheninson.SquarePuzzle",
+  "version": "1.0",
+  "copyright": "2026 Chen Jen Hsien",
+  "primary_language": "en-US",
+  "primary_category": "Games",
+  "game_subcategories": [
+    "Puzzle",
+    "Casual"
+  ],
+  "review_contact_email": "cheninson@gmail.com",
+  "review_sign_in_required": false,
+  "iap_product_id": "com.cheninson.SquarePuzzle.fullversion",
+  "iap_type": "Non-Consumable",
+  "iap_reference_name": "Animal Playground Ad-Free"
+}

@@ -1,0 +1,11 @@
+{
+  "arcade": "pop",
+  "width": 466,
+  "bottomInset": 34,
+  "topInset": 0,
+  "height": 678,
+  "pid": 77598,
+  "checks": [
+    "Current production arcade controller; isolated bundle; timer held for screenshot"
+  ]
+}

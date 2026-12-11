@@ -1,0 +1,21 @@
+{
+  "height": 1376,
+  "timerRunning": false,
+  "pieceCount": 3,
+  "topInset": 32,
+  "lockedPieces": 0,
+  "visiblePreviewPieces": 3,
+  "width": 1032,
+  "awaitingStart": false,
+  "pid": 79313,
+  "bottomInset": 78,
+  "leftInset": 0,
+  "blurRadius": 24,
+  "rightInset": 0,
+  "blurAlpha": 0.6000000238418579,
+  "blurredPieces": 0,
+  "checks": [
+    "Current three-game playground UI; real renderer; isolated sample data; no backend or ad requests",
+    "Independent 5x5 three-piece tutorial; no ranking or campaign score"
+  ]
+}

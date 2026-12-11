@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode 個人設定與建置產物
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# 不放進版本控制
+Backups/
+Design/
+SquarePuzzle/GoogleService-Info.plist

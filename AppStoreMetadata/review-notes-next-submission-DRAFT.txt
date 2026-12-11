@@ -1,0 +1,34 @@
+DRAFT — NOT READY TO SUBMIT
+Complete every bracketed field after the corresponding implementation and real-device test. Do not paste this draft into App Store Connect with placeholders or unverified claims.
+
+1. Physical-device demonstration
+Video: [PUBLIC_OR_REVIEW_ACCESSIBLE_VIDEO_URL]
+Device / OS: [PHYSICAL_DEVICE_MODEL_AND_LATEST_OS]
+App version / build: [THE_SAME_BUILD_SELECTED_FOR_REVIEW]
+The recording starts with launching the app and demonstrates the normal flow, all three games, Settings, leaderboards, Ad-Free purchase/restore, and [ACCOUNT_DELETION_FLOW].
+
+2. Purpose and audience
+Animal Playground is a general-audience casual puzzle game for players seeking short entertainment sessions and spatial/logic challenges. It includes Animal Tiles (fit shaped pieces into a square), Animal Pop (swap adjacent animals to match three), and Animal Spin (rotate a ring to pair neighboring animals). It is not a medical service or an enterprise-only tool.
+
+3. Setup and access
+No manual registration, email address, password, sample files, or demo credentials are needed to enter the games. Firebase Authentication automatically creates an anonymous player account for online leaderboards. [DESCRIBE_THE_IMPLEMENTED_IN_APP_ACCOUNT_AND_ASSOCIATED_DATA_DELETION_ENTRY]
+Choose a game from the home screen, and select Easy or Normal. Tap the question-mark button for illustrated instructions. Animal Tiles has 24 free campaign levels from 5x5 to 10x10. Easy is unranked; Normal supports online rankings. Games preserve unfinished runs locally.
+Ad-Free is an optional, one-time, non-consumable purchase. Product ID: com.cheninson.SquarePuzzle.fullversion. Tap Ad-Free at the top right of the home/game screen. It removes all banner, interstitial and rewarded ads, including rewarded ads for Animal Tiles hints. It does not unlock levels. Restore Purchases is in Settings.
+Leaderboard names are system-generated from player identifiers and cannot be entered or changed by users. Legacy user-entered names are not displayed in this build. The local player sees only "You" in their own rows. No chat, photo uploads, or user-created game levels are provided.
+
+4. External services
+Google Firebase Authentication: anonymous player identity.
+Cloud Firestore: time and score leaderboards.
+Firebase Remote Config: game-rule configuration.
+Firebase App Check / Apple App Attest: service integrity and abuse protection.
+Google AdMob: banner, interstitial and rewarded ads.
+Google User Messaging Platform: consent and advertising privacy choices where applicable.
+Apple StoreKit / App Store: Ad-Free purchase verification and restoration.
+The three games run locally. Leaderboards, ad requests and purchases require network connectivity. Match3 and GemSpin are embedded local Swift packages. The app does not call a generative AI service as part of gameplay.
+
+5. Regional differences
+The app code does not restrict game rules or levels by country. Language follows the supported system language (English, Traditional Chinese or Simplified Chinese). Purchase currency/pricing follows the App Store storefront. Advertising availability and consent prompts can vary by region, network and consent status. [CONFIRM_ACTUAL_REGION_AVAILABILITY_AND_ANY_OTHER_DIFFERENCES]
+
+6. Regulated activities and third-party rights
+The app is a casual puzzle game and does not provide financial, medical, gambling or other highly regulated services.
+[CONFIRM_OWNERSHIP_OR_LICENSES_FOR_ANIMAL_ART_LOGO_AND_SOUNDS; PROVIDE_DOCUMENTATION_IF_PROTECTED_THIRD_PARTY_MATERIAL_IS_USED]
