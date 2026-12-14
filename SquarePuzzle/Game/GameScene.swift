@@ -5,7 +5,7 @@ import UIKit
 
 /// SquarePuzzle（方塊拼圖）主場景，由 ContentView 以 SpriteView 全螢幕顯示。
 /// 主畫面：三款遊戲（動物拼拼、Match3、寶石旋轉）、排行榜、設定（難度）。
-/// Match3、寶石旋轉的原始碼與「打發時間」共用（../KillingTime/Packages/Games），由 ArcadeGames 開啟。
+/// Match3、寶石旋轉的原始碼在本專案的 Packages/Games，由 ArcadeGames 開啟。
 /// - 下方：n×n 虛線方格盤面；上方：隨機分割的板塊，拖曳到盤面上有空間就吸附，填滿即過關
 /// - 簡單：方向固定、不計時；普通（內部代號 hard）：可旋轉、計時。兩種都從空盤開始
 /// - 正規遊戲：從 5×5 第 1 關一路玩到 10×10 最後一關，進度存在手機裡，可以繼續或重新開始

@@ -33,7 +33,7 @@
       },
     }, {
       "kind": "local",
-      "path": "../KillingTime/Packages/Games",
+      "path": "Packages/Games",
     },
   ],
   "files": [

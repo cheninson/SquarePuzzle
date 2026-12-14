@@ -8,14 +8,9 @@ iOS 遊戲 App，主畫面有三款遊戲：
 
 ## 編譯需要
 
-1. **共用遊戲套件**：動物消消、動物轉轉的原始碼在另一個專案 KillingTime 的 `Packages/Games`，
-   專案以本機套件引用 `../KillingTime/Packages/Games`。請把 KillingTime 放在跟這個資料夾**同一層**：
-
-   ```
-   side project/
-   ├── SquarePuzzle/      ← 這個 repository
-   └── KillingTime/       ← 共用套件 Packages/Games（Match3、GemSpin、KTCore）
-   ```
+1. **遊戲套件**：動物消消（Match3）、動物轉轉（GemSpin）與共用元件（KTCore）在本 repository 的
+   `Packages/Games`，專案以本機套件引用，clone 下來就能直接建置，不需要其他專案。
+   （2026-12-14 以前是引用「打發時間」KillingTime 的 `Packages/Games`；現在兩邊各自獨立維護。）
 
 2. **Firebase 設定檔**：`SquarePuzzle/GoogleService-Info.plist` 沒有放進 repository，
    請從 Firebase Console 下載後放到 `SquarePuzzle/` 資料夾（設定方式見 `FIREBASE_SETUP.md`）。

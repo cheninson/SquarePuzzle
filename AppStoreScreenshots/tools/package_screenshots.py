@@ -10,7 +10,7 @@ PLANS = {
         'iPhone-Duo-outer-1398x2034': (1398,2034), 'iPhone-Duo-inner-2007x2853': (2007,2853)})}
 p=argparse.ArgumentParser();p.add_argument('--only',choices=PLANS);args=p.parse_args()
 # Screenshot scaffolding must never mutate production or shared game sources.
-for manifest,base in [('source-manifest.json',ROOT),('shared-games-source-manifest.json',ROOT.parent/'KillingTime/Packages/Games')]:
+for manifest,base in [('source-manifest.json',ROOT),('shared-games-source-manifest.json',ROOT/'Packages/Games')]:
     baseline=json.loads((ROOT/'AppStoreScreenshots/tools'/manifest).read_text())
     changed=[name for name,h in baseline.items() if not (base/name).is_file() or hashlib.sha256((base/name).read_bytes()).hexdigest()!=h]
     assert not changed, ('Sources changed since capture staging',changed)

@@ -15,7 +15,7 @@ for folder in ['SquarePuzzle', 'SquarePuzzle.xcodeproj']:
     shutil.copytree(ROOT / folder, target, ignore=shutil.ignore_patterns('xcuserdata'))
 project = STAGE / 'SquarePuzzle.xcodeproj/project.xcproj'
 s = project.read_text().replace('com.cheninson.SquarePuzzle', 'com.cheninson.SquarePuzzle.StoreCapture')
-s = s.replace('../KillingTime/Packages/Games', str((ROOT.parent / 'KillingTime/Packages/Games').resolve()))
+s = s.replace('"path": "Packages/Games"', '"path": "%s"' % (ROOT / 'Packages/Games').resolve())
 # The isolated screenshot host never connects to Firebase; compile the existing
 # canImport fallback rather than building unused backend SDKs.
 project_data = json.loads(re.sub(r',\s*([}\]])', r'\1', s))
