@@ -7,8 +7,9 @@ import UniformTypeIdentifiers
 let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
 let scenes = ["01-home", "02-animal-puzzle", "03-animal-pop", "04-animal-spin", "05-puzzle-large", "06-puzzle-easy", "07-before-start", "08-level-select", "09-history", "10-tutorial"]
 let groups = [("iPhone-medium-1206x2622", "iPhone · 1206 × 2622", 502.0),
+              ("iPhone-large-1320x2868", "iPhone · 1320 × 2868", 504.0),
               ("iPad-13-inch-2064x2752", "iPad 13-inch · 2064 × 2752", 307.0)]
-let width = 52 + scenes.count * 252, height = 1200
+let width = 52 + scenes.count * 252, height = 1800
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 for language in ["zh-Hant", "en"] {
     let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
@@ -30,13 +31,17 @@ for language in ["zh-Hant", "en"] {
         top += 38
         for (index, scene) in scenes.enumerated() {
             let url = root.appendingPathComponent(language).appendingPathComponent(folder).appendingPathComponent(scene + ".png")
+            if folder.hasPrefix("iPhone-large"), ["03-animal-pop", "04-animal-spin"].contains(scene) {
+                text(language == "zh-Hant" ? "此尺寸未收錄" : "Not included at this size", x: 36.0 + Double(index) * 252, top: top + 30, size: 15, color: .lightGray)
+                continue
+            }
             guard let source = CGImageSourceCreateWithURL(url as CFURL, nil), let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { fatalError("Missing \(url.path)") }
             let x = 36.0 + Double(index) * 252
             let drawnHeight = 232 * Double(image.height) / Double(image.width)
             let rect = CGRect(x: x, y: Double(height) - top - drawnHeight, width: 232, height: drawnHeight)
             context.interpolationQuality = .high
             context.draw(image, in: rect)
-            let labels = language == "zh-Hant" ? ["01 新版主畫面", "02 動物拼拼", "03 動物消消", "04 動物轉轉", "05 大盤面挑戰", "06 簡單模式", "07 開始前預覽", "08 關卡選擇", "09 我的紀錄", "10 獨立教學關"] : ["01 Playground home", "02 Animal Tiles", "03 Animal Pop", "04 Animal Spin", "05 Larger board", "06 Easy mode", "07 Before you start", "08 Level select", "09 History", "10 Tutorial"]
+            let labels = language == "zh-Hant" ? ["01 新版主畫面", "02 動物拼拼", "03 動物消消", "04 動物轉轉", "05 大盤面挑戰", "06 簡單模式", "07 開局板塊卡片", "08 關卡選擇", "09 我的紀錄", "10 獨立教學關"] : ["01 Playground home", "02 Animal Tiles", "03 Animal Pop", "04 Animal Spin", "05 Larger board", "06 Easy mode", "07 Opening card", "08 Level select", "09 History", "10 Tutorial"]
             text(labels[index], x: x, top: top + imageHeight + 8, size: 15, color: .lightGray)
         }
         top += imageHeight + 52

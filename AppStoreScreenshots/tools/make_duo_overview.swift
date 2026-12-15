@@ -42,7 +42,7 @@ for language in ["zh-Hant", "en"] {
     let c = canvas(2512, 960)
     label(language == "en" ? "Animal Playground · iPhone Duo" : "動物遊樂園 · iPhone Duo", x: 36, top: 22, size: 30, c: c)
     label(language == "en" ? "English · native PNG · overview for review only" : "繁體中文 · 原生 PNG · 此總覽僅供挑圖", x: 36, top: 66, size: 16, c: c)
-    let labels = language == "en" ? ["01 Playground home", "02 Animal Tiles", "03 Animal Pop", "04 Animal Spin", "05 Larger board", "06 Easy mode", "07 Before you start", "08 Level select", "09 History", "10 Tutorial"] : ["01 新版主畫面", "02 動物拼拼", "03 動物消消", "04 動物轉轉", "05 大盤面挑戰", "06 簡單模式", "07 開始前預覽", "08 關卡選擇", "09 我的紀錄", "10 獨立教學關"]
+    let labels = language == "en" ? ["01 Playground home", "02 Animal Tiles", "03 Animal Pop", "04 Animal Spin", "05 Larger board", "06 Easy mode", "07 Opening card", "08 Level select", "09 History", "10 Tutorial"] : ["01 新版主畫面", "02 動物拼拼", "03 動物消消", "04 動物轉轉", "05 大盤面挑戰", "06 簡單模式", "07 開局板塊卡片", "08 關卡選擇", "09 我的紀錄", "10 獨立教學關"]
     for (row, group) in groups.enumerated() {
         let top = 110.0 + Double(row) * 420
         label(group.1, x: 36, top: top, size: 20, c: c)

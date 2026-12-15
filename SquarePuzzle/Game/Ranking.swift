@@ -59,21 +59,41 @@ enum TimeText {
 
 // MARK: - 排行榜
 
-/// 一次正規遊戲（普通模式）的成績：過了幾關、這幾關的總時間。
-/// 排行只看一個數字 rankScore：過的關越多越前面；關數一樣（包含全破）時間越短越前面。
-/// 全破的顯示總時間，沒全破的顯示「過到第幾關」。
+/// 一次正規遊戲（普通模式）的成績：過了幾關、這幾關的總時間、總共用了幾次提示。
+/// 排行只看一個數字 rankScore：
+/// - 過的關越多越前面
+/// - 全破的：提示用得越少越前面，提示一樣再比總時間
+/// - 沒全破的：關數一樣比時間（不看提示）
+/// 全破的顯示總時間與提示次數，沒全破的顯示「過到第幾關」。
 struct RunResult: Codable, Equatable {
     var levelsCleared: Int
     var totalMs: Int
     /// 這組關卡一共幾關（全破 = levelsCleared >= levelCount）
     var levelCount: Int
+    /// 這次遊戲總共用了幾次提示（免費 + 看廣告）
+    var hintsUsed: Int
+
+    init(levelsCleared: Int, totalMs: Int, levelCount: Int, hintsUsed: Int) {
+        self.levelsCleared = levelsCleared
+        self.totalMs = totalMs
+        self.levelCount = levelCount
+        self.hintsUsed = hintsUsed
+    }
 
     var isComplete: Bool { levelsCleared >= levelCount }
 
-    /// 關數 × 10^10 − 總時間（毫秒，最多 10^10 − 1 ≈ 115 天）。越大越前面；Firestore 用這個欄位排序
-    static let levelWeight = 10_000_000_000
+    /// 時間（毫秒，最多 10^10 − 1 ≈ 115 天）的位數
+    static let timeWeight = 10_000_000_000
+    /// 提示次數（最多 999 次）的位數
+    static let hintWeight = 1_000 * timeWeight
+    static let maxHints = 999
+
+    /// 關數 × 10^13 −（全破才扣：提示次數 × 10^10）− 總時間。越大越前面；Firestore 用這個欄位排序。
+    /// Firestore 安全規則用同一個公式檢查（FIREBASE_SETUP.md）
     var rankScore: Int {
-        levelsCleared * Self.levelWeight - min(max(totalMs, 1), Self.levelWeight - 1)
+        let time = min(max(totalMs, 1), Self.timeWeight - 1)
+        let hints = isComplete ? min(max(hintsUsed, 0), Self.maxHints) : 0
+        return levelsCleared * Self.hintWeight - hints * Self.timeWeight - time
     }
 
     func isBetter(than other: RunResult?) -> Bool {
@@ -81,9 +101,22 @@ struct RunResult: Codable, Equatable {
         return rankScore > other.rankScore
     }
 
-    /// 排行榜上顯示的成績：全破 → 總時間；沒全破 → 過到第幾關
+    /// 排行榜上顯示的成績：全破 → 總時間＋提示次數；沒全破 → 過到第幾關
     var displayText: String {
-        isComplete ? TimeText.format(ms: totalMs) : L("過到第 %lld 關", levelsCleared)
+        isComplete
+            ? L("%@ · 💡 %lld 次", TimeText.format(ms: totalMs), hintsUsed)
+            : L("過到第 %lld 關", levelsCleared)
+    }
+}
+
+extension RunResult {
+    // 沒有 hintsUsed 的資料（不會出現在新版排行榜，保險起見當 0）
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        levelsCleared = try c.decode(Int.self, forKey: .levelsCleared)
+        totalMs = try c.decode(Int.self, forKey: .totalMs)
+        levelCount = try c.decode(Int.self, forKey: .levelCount)
+        hintsUsed = try c.decodeIfPresent(Int.self, forKey: .hintsUsed) ?? 0
     }
 }
 
@@ -113,9 +146,10 @@ enum RankingVersion {
     /// 2：提示懲罰改成「補到懲罰時間為止」、單局排行只收正規遊戲
     /// 3：正規遊戲改成闖關制（提示共 3 次、每關 1 次、升級方格 +1、放棄或超過 15 分鐘就結束）；
     ///    排行改成「全破比總時間、沒全破比過到第幾關」，拿掉單局排行
-    static let scoringRevision = 3
+    /// 4：取消 15 分鐘上限；免費提示用完可以看廣告拿（每關仍 1 次）；全破先比提示總數、再比總時間
+    static let scoringRevision = 4
 
-    /// 例：s2~5x4-7_6x6-9_…~h5p2m2_6p3m2_…~c33.3333-50~g10
+    /// 例：s4~5x4-6_6x6-8_…~h5p2m2_6p3m2_…~c33.3333-50~g10~r3+1
     static let current: String = {
         let config = GameConfigStore.current
         func number(_ value: Double) -> String { String(format: "%g", value) }
@@ -126,7 +160,7 @@ enum RankingVersion {
         return "s\(scoringRevision)~\(LevelCatalog.rankingSetID)~h\(hints)"
             + "~c\(number(config.hintCellsMin * 100))-\(number(config.hintCellsMax * 100))"
             + "~g\(number(config.giveUpMinutes))"
-            + "~r\(CampaignRules.startingHints)+\(CampaignRules.hintsPerNewStage)t\(number(CampaignRules.timeLimitSeconds))"
+            + "~r\(CampaignRules.startingHints)+\(CampaignRules.hintsPerNewStage)"
     }()
 }
 
@@ -135,7 +169,7 @@ enum RankingVersion {
 struct PersonalBests: Codable {
     /// 這些成績屬於哪個排行榜版本（不是目前版本就整份作廢）
     var version: String = ""
-    /// 正規遊戲（普通模式）最好的一次：過的關最多、關數一樣時間最短
+    /// 正規遊戲（普通模式）最好的一次（比法見 RunResult.rankScore）
     var run: RunResult?
     /// 還沒上傳成功
     var pendingRun = false
@@ -166,10 +200,11 @@ final class TimeRankingStore {
 
     /// 記錄這次正規遊戲目前的成績（每過一關就記一次，中途離開也有成績）；回傳之前的最佳與這次是否刷新
     @discardableResult
-    func recordRun(levelsCleared: Int, totalMs: Int) -> (previous: RunResult?, isNewBest: Bool) {
+    func recordRun(levelsCleared: Int, totalMs: Int, hintsUsed: Int) -> (previous: RunResult?, isNewBest: Bool) {
         let previous = bests.run
         guard levelsCleared > 0 else { return (previous, false) }
-        let result = RunResult(levelsCleared: levelsCleared, totalMs: totalMs, levelCount: LevelCatalog.levels.count)
+        let result = RunResult(levelsCleared: levelsCleared, totalMs: totalMs,
+                               levelCount: LevelCatalog.levels.count, hintsUsed: hintsUsed)
         guard result.isBetter(than: previous) else { return (previous, false) }
         bests.run = result
         bests.pendingRun = true

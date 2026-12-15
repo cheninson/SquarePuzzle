@@ -1,0 +1,184 @@
+[
+  {
+    "file": "assets/screenshots/zh-Hant/iphone/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPhone-medium-1206x2622/01-home.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "3ce0440e0c90d6eed59b35093884cb7f8c284d48c60ca28e51546268d6026cff"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/iphone/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPhone-medium-1206x2622/02-animal-puzzle.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "cb129b84fe2e6caefe56abb44a9b7e7596776dcc3904b10c3f21d856ff0f60aa"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/iphone/03-animal-pop.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPhone-medium-1206x2622/03-animal-pop.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "d40e23ca155ecb00dfc0ba41dcd997291c2a7d90a7a13b2e46c6b9391a999c00"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/iphone/04-animal-spin.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPhone-medium-1206x2622/04-animal-spin.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "d4a9d6c8ffd7349a27da48d4dda66f77ebcae0356a93b5ec54810a389cde8fdb"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/iphone/07-before-start.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPhone-medium-1206x2622/07-before-start.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "50738c0b286a5139ad0fbeb3ee534c463308b006c20b488918eedce67897500b"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/iphone/08-level-select.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPhone-medium-1206x2622/08-level-select.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "262835f3d3642b38c777f84c7de62725b0e47a56394599dacf387a044a587eac"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/ipad/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPad-13-inch-2064x2752/01-home.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "b2dab578d93de916e289c2478577abe3a45efb357997a5a08eb63af648b83d1d"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/ipad/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPad-13-inch-2064x2752/02-animal-puzzle.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "c8cf4695aff38d18fb5d9dc9fba6158709cdc801c138e9a8f4b8392011fc489c"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/ipad/04-animal-spin.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/zh-Hant/iPad-13-inch-2064x2752/04-animal-spin.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "5eb478b3e39e5691189fd9c39d1d9cb2858d34202489ceadaffcde86b19a425b"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/duo-outer/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/zh-Hant/iPhone-Duo-outer-1398x2034/01-home.png",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "21d43d2376a2a0f8bfe339696a282afa049c130b52bda1f382e1bf88def4073b"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/duo-outer/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/zh-Hant/iPhone-Duo-outer-1398x2034/02-animal-puzzle.png",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "23a929c8d09c957a8b35ac28a5dca78476ab523d982de17916b4b21003195480"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/duo-inner/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/zh-Hant/iPhone-Duo-inner-2007x2853/01-home.png",
+    "width": 2007,
+    "height": 2853,
+    "sha256": "4b37eb0aa1aeb91a92bf7c280718c7925e8cb8fbfc0b8c87ff5dcd9b48c7b422"
+  },
+  {
+    "file": "assets/screenshots/zh-Hant/duo-inner/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/zh-Hant/iPhone-Duo-inner-2007x2853/02-animal-puzzle.png",
+    "width": 2007,
+    "height": 2853,
+    "sha256": "a55bc73f82225e3b241dd0857bf86552c0cabb851f759f0daf8723c8da902a99"
+  },
+  {
+    "file": "assets/screenshots/en/iphone/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPhone-medium-1206x2622/01-home.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "0b650c5f5d28165fc74287e457d30f7439d5c4ccabcd106c0f9f30a6893eef8c"
+  },
+  {
+    "file": "assets/screenshots/en/iphone/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPhone-medium-1206x2622/02-animal-puzzle.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "9f1fb26af08f4009d495eb33315a78fdc684363f4c2d48eab938ca04897daf17"
+  },
+  {
+    "file": "assets/screenshots/en/iphone/03-animal-pop.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPhone-medium-1206x2622/03-animal-pop.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "6b7be97cfff9b25bf5fb0c7b44442bd09bc6cd960232f5a6320fcc0b2603a2b8"
+  },
+  {
+    "file": "assets/screenshots/en/iphone/04-animal-spin.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPhone-medium-1206x2622/04-animal-spin.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "9190fb4e9dad85ba835ad9ef47012b919250c734f25224ca15bc3f9757c7f63a"
+  },
+  {
+    "file": "assets/screenshots/en/iphone/07-before-start.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPhone-medium-1206x2622/07-before-start.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "475863a9cb59a9ff3efd08920ad511a21d857bd7afd2b6591198446e951a1df4"
+  },
+  {
+    "file": "assets/screenshots/en/iphone/08-level-select.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPhone-medium-1206x2622/08-level-select.png",
+    "width": 1206,
+    "height": 2622,
+    "sha256": "e9743a612db96be2284aeb16e7c90fe3970f0842bb6988870c4123dcf1efb03f"
+  },
+  {
+    "file": "assets/screenshots/en/ipad/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPad-13-inch-2064x2752/01-home.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "f287c26135bca77b5f9973d3b4135b6923ac1f0294015c839b38676734bbebde"
+  },
+  {
+    "file": "assets/screenshots/en/ipad/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPad-13-inch-2064x2752/02-animal-puzzle.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "f83f13fb2b19349c9cae0ff9fa73dde1f8d771d9d3e4250b1fa38aecd8f279c6"
+  },
+  {
+    "file": "assets/screenshots/en/ipad/04-animal-spin.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-15/en/iPad-13-inch-2064x2752/04-animal-spin.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "cd9fdf7f29ddee779cae4c55338b3f40294a22714af376ec68c71b7063f22840"
+  },
+  {
+    "file": "assets/screenshots/en/duo-outer/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/en/iPhone-Duo-outer-1398x2034/01-home.png",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "898f774b70c65e07ebeb6c18a7f4ba36a975b0dc5cdf013e0e26012ca1decfbf"
+  },
+  {
+    "file": "assets/screenshots/en/duo-outer/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/en/iPhone-Duo-outer-1398x2034/02-animal-puzzle.png",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "204f62b7b169bdc4f102263004fd1d3e39efa412dfaa8198aa0e32c4212a45ac"
+  },
+  {
+    "file": "assets/screenshots/en/duo-inner/01-home.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/en/iPhone-Duo-inner-2007x2853/01-home.png",
+    "width": 2007,
+    "height": 2853,
+    "sha256": "35030d997734420e6e2ab59dfcca1bc93ad68d66e34af624534a57d24aa2ebd5"
+  },
+  {
+    "file": "assets/screenshots/en/duo-inner/02-animal-puzzle.png",
+    "source": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-15/en/iPhone-Duo-inner-2007x2853/02-animal-puzzle.png",
+    "width": 2007,
+    "height": 2853,
+    "sha256": "a13bb2212b26b698d91528ecfa47a665f202400249d90931274339563e1b4c72"
+  }
+]

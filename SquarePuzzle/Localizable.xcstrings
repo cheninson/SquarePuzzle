@@ -9571,6 +9571,328 @@
           }
         }
       }
+    },
+    "%@ · 💡 %lld 次" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 💡 %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 💡 %lld 次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 💡 %lld 次"
+          }
+        }
+      }
+    },
+    "共用了 %lld 次提示" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hints used: %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共用了 %lld 次提示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共用了 %lld 次提示"
+          }
+        }
+      }
+    },
+    " · 💡 剩 %lld · 已用 %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · 💡 %lld left · %lld used"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · 💡 剩 %lld · 已用 %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · 💡 剩 %lld · 已用 %lld"
+          }
+        }
+      }
+    },
+    "🎬 看廣告提示" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎬 Ad Hint"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎬 看广告提示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎬 看廣告提示"
+          }
+        }
+      }
+    },
+    "💡 免費提示剩 %lld 次" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "💡 %lld free hints left"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "💡 免费提示剩 %lld 次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "💡 免費提示剩 %lld 次"
+          }
+        }
+      }
+    },
+    "還有 %lld 次免費提示，每關只能用一次；進到更大的方格會再多 1 次。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free hints left. One hint per level; you get 1 more each time you move up to a bigger grid."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还有 %lld 次免费提示，每关只能用一次；进到更大的方格会再多 1 次。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還有 %lld 次免費提示，每關只能用一次；進到更大的方格會再多 1 次。"
+          }
+        }
+      }
+    },
+    "免費提示用完了。看一段廣告，就會標出至少 %lld 塊板塊的正確位置，不加時間。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're out of free hints. Watch a short ad to mark where at least %lld pieces go — no time added."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费提示用完了。看一段广告，就会标出至少 %lld 块板块的正确位置，不加时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費提示用完了。看一段廣告，就會標出至少 %lld 塊板塊的正確位置，不加時間。"
+          }
+        }
+      }
+    },
+    "免費提示用完了。仍然可以拿提示，會標出至少 %lld 塊板塊的正確位置，不加時間。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're out of free hints, but you can still take one: it marks where at least %lld pieces go — no time added."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费提示用完了。仍然可以拿提示，会标出至少 %lld 块板块的正确位置，不加时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費提示用完了。仍然可以拿提示，會標出至少 %lld 塊板塊的正確位置，不加時間。"
+          }
+        }
+      }
+    },
+    "每關只能用一次。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One hint per level."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每关只能用一次。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每關只能用一次。"
+          }
+        }
+      }
+    },
+    "全部通關的排行會先比提示次數（這次已用 %lld 次）。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full clears are ranked by hints used first (%lld so far this run)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部通关的排行会先比提示次数（这次已用 %lld 次）。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部通關的排行會先比提示次數（這次已用 %lld 次）。"
+          }
+        }
+      }
+    },
+    "這一關已經玩了 %lld 分鐘。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've been on this level for %lld minutes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这一关已经玩了 %lld 分钟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這一關已經玩了 %lld 分鐘。"
+          }
+        }
+      }
+    },
+    "普通模式從 5×5 第 1 關連續闖關：全部通關（到 %@）的先比提示次數（少的在前），再比總時間；還沒全破的比過到第幾關" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal runs from 5×5 level 1: full clears (through %@) rank by fewest hints, then total time; everyone else by how far they got"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通模式从 5×5 第 1 关连续闯关：全部通关（到 %@）的先比提示次数（少的在前），再比总时间；还没全破的比过到第几关"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通模式從 5×5 第 1 關連續闖關：全部通關（到 %@）的先比提示次數（少的在前），再比總時間；還沒全破的比過到第幾關"
+          }
+        }
+      }
+    },
+    "卡住時按下方的 💡 提示，會標出部分板塊的正確位置。普通模式從第 1 關開始玩時，一次遊戲有 3 次免費提示、不加時間，每進到更大的方格（例如 5×5 → 6×6）多送 1 次；免費提示用完後可以看廣告拿提示。每關最多用 1 次，每玩 10 分鐘會問你要不要提示。選關時每關可以提示一次，普通模式會加上懲罰時間。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stuck? Tap 💡 Hint below to show where some pieces go. In a Normal run from level 1 you get 3 free hints with no time added, plus 1 more each time you move up to a bigger grid (e.g. 5×5 → 6×6); once they're used up you can watch an ad for a hint. At most 1 hint per level, and every 10 minutes we'll ask if you'd like one. In Level Select you get one hint per level, and Normal mode adds a time penalty."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡住时按下方的 💡 提示，会标出部分板块的正确位置。普通模式从第 1 关开始玩时，一次游戏有 3 次免费提示、不加时间，每进到更大的方格（例如 5×5 → 6×6）多送 1 次；免费提示用完后可以看广告拿提示。每关最多用 1 次，每玩 10 分钟会问你要不要提示。选关时每关可以提示一次，普通模式会加上惩罚时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡住時按下方的 💡 提示，會標出部分板塊的正確位置。普通模式從第 1 關開始玩時，一次遊戲有 3 次免費提示、不加時間，每進到更大的方格（例如 5×5 → 6×6）多送 1 次；免費提示用完後可以看廣告拿提示。每關最多用 1 次，每玩 10 分鐘會問你要不要提示。選關時每關可以提示一次，普通模式會加上懲罰時間。"
+          }
+        }
+      }
+    },
+    "普通模式會計時，沒有時間上限；按「放棄」就結束這次遊戲。排行榜：全部通關的先比用了幾次提示（越少越前面），再比總時間；還沒全破的比過到第幾關。玩到一半可以回主畫面，下次接著玩。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal mode is timed with no time limit; tapping Give Up ends the run. Leaderboard: full clears rank by fewest hints used, then total time; everyone else by how far they got. You can go back to the home screen mid-run and continue later."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通模式会计时，没有时间上限；按「放弃」就结束这次游戏。排行榜：全部通关的先比用了几次提示（越少越前面），再比总时间；还没全破的比过到第几关。玩到一半可以回主画面，下次接着玩。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通模式會計時，沒有時間上限；按「放棄」就結束這次遊戲。排行榜：全部通關的先比用了幾次提示（越少越前面），再比總時間；還沒全破的比過到第幾關。玩到一半可以回主畫面，下次接著玩。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

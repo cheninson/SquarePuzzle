@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Stage an isolated simulator host using the real game renderer and valid sample games."""
 from pathlib import Path
-import shutil, json, random, hashlib, re
+import shutil, json, hashlib, re, subprocess
 ROOT = Path(__file__).resolve().parents[2]
-STAGE = Path('/private/tmp/AnimalPlaygroundCapture-20261209')
+STAGE = Path('/private/tmp/AnimalPlaygroundCapture-20261215')
 STAGE.mkdir(exist_ok=True)
 for pattern in ['*.plist', '*.entitlements']:
     for file in ROOT.glob(pattern):
@@ -138,65 +138,24 @@ s = s.replace('final class GameScene: SKScene {', 'final class GameScene: SKScen
 s += (ROOT / 'AppStoreScreenshots/tools/CaptureScene.swift').read_text()
 scene_path.write_text(s)
 
-palette = [.44, .65, .09, .015, .76, .32, .54, .93, .13, .60, .04, .82, .24, .48, .69]
-def normalized(cells):
-    x, y = min(c[0] for c in cells), min(c[1] for c in cells)
-    return sorted((c-x, r-y) for c, r in cells)
-def canonical(cells):
-    result=[]
-    for _ in range(4):
-        cells=normalized(cells)
-        result.append(tuple(cells))
-        cells=[(-r,c) for c,r in cells]
-    return min(result)
-def puzzle(n,k,seed):
-    rng=random.Random(seed)
-    best=None
-    for attempt in range(1200):
-        allcells={(c,r) for c in range(n) for r in range(n)}
-        starts=rng.sample(sorted(allcells),k)
-        groups=[{c} for c in starts]
-        free=allcells-set(starts)
-        weights=[rng.uniform(.8,1.2) for _ in range(k)]
-        while free:
-            options=[]
-            for i,g in enumerate(groups):
-                front={(x+dx,y+dy) for x,y in g for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]}&free
-                if front: options.append((i,sorted(front)))
-            i,front=rng.choices(options,weights=[weights[i]/max(1,len(groups[i]))**.4 for i,_ in options])[0]
-            cell=rng.choice(front)
-            groups[i].add(cell)
-            free.remove(cell)
-        sizes=[len(g) for g in groups]
-        if min(sizes)<2 or max(sizes)>n*n/k*1.85: continue
-        if len({canonical(g) for g in groups})<k: continue
-        score=sum((max(x for x,y in g)-min(x for x,y in g)+1)*(max(y for x,y in g)-min(y for x,y in g)+1)-len(g) for g in groups)
-        if best is None or score<best[0]: best=(score,groups)
-        if score<=n:break
-    assert best, 'Unable to generate valid distinct pieces'
-    return best[1]
-fixtures={}
-for name,n,k,seed,locked,placed,elapsed in [
-    ('normal',7,8,48,set(),{0,2,4,5},83),
-    ('large',10,13,147,set(),{0,2,4,6,8,10},137),
-    ('easy',5,5,17,set(),{0,3},0),
-    ('before-start',8,10,89,set(),set(),0),
-]:
-    groups=puzzle(n,k,seed)
-    pieces=[]
-    for i,g in enumerate(groups):
-        origin={'c':min(x for x,y in g),'r':min(y for x,y in g)}
-        solution=normalized(g)
-        cells=solution
-        turns=0 if name=='easy' or i in placed else (i+1)%4
-        for _ in range(turns):cells=normalized([(-y,x) for x,y in cells])
-        pieces.append(dict(solutionCells=[dict(c=x,r=y) for x,y in solution],solutionOrigin=origin,
-            cells=[dict(c=x,r=y) for x,y in cells],gridOrigin=origin if i in placed else None,
-            hinted=False,hue=palette[i],brightness=.94,locked=i in locked,initialTurns=turns))
-    assert len(set().union(*groups))==n*n
-    fixtures[name]={'pieces':pieces,'elapsed':elapsed,'hintCount':0,'started':name != 'before-start'}
-(STAGE/'SquarePuzzle/capture-fixtures.json').write_text(json.dumps(fixtures))
+# Run the current production generator with the current stage constraints.
+model = (ROOT/'SquarePuzzle/Game/PuzzleModel.swift').read_text()
+config = (ROOT/'SquarePuzzle/Config/GameConfig.swift').read_text().split('/// 目前生效的設定')[0]
+fixture_code = (ROOT/'AppStoreScreenshots/tools/GenerateFixtures.swift').read_text()
+generator = "\n".join([
+    (ROOT/'SquarePuzzle/Game/Cell.swift').read_text(),
+    (ROOT/'SquarePuzzle/Game/SavedPiece.swift').read_text(), config,
+    model[model.index('enum PieceShape {'):model.index('/// 遊戲模式')],
+    model[model.index('enum PuzzleGenerator {'):model.index('// MARK: - 關卡進行中的存檔')],
+    fixture_code])
+helper = STAGE/'GenerateFixtures.swift'
+helper.write_text(generator)
+subprocess.run(['swift', '-module-cache-path', '/private/tmp/animal-capture-swift-cache', str(helper),
+                str(STAGE/'SquarePuzzle/capture-fixtures.json')], check=True)
 manifest={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'SquarePuzzle').rglob('*') if p.is_file()}
 (ROOT/'AppStoreScreenshots/tools/source-manifest.json').write_text(json.dumps(manifest,indent=2))
 print('Prepared isolated capture host:',STAGE)
-print('Current two-mode fixtures: 5×5 / 5, 7×7 / 8, 8×8 / 10, 10×10 / 13. No locked or prefilled pieces.')
+shared = {str(p.relative_to(ROOT/'Packages/Games')): hashlib.sha256(p.read_bytes()).hexdigest()
+          for p in (ROOT/'Packages/Games').rglob('*') if p.is_file() and '.build' not in p.parts and '.swiftpm' not in p.parts}
+(ROOT/'AppStoreScreenshots/tools/shared-games-source-manifest.json').write_text(json.dumps(shared, indent=2)+'\n')
+print('18-level fixtures: 5×5 / 5, 7×7 / 8, 8×8 / 10, 10×10 / 12. Production generator and minimum/big-piece rules.')

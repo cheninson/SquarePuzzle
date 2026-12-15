@@ -9,8 +9,9 @@ import UIKit
 /// - 下方：n×n 虛線方格盤面；上方：隨機分割的板塊，拖曳到盤面上有空間就吸附，填滿即過關
 /// - 簡單：方向固定、不計時；普通（內部代號 hard）：可旋轉、計時。兩種都從空盤開始
 /// - 正規遊戲：從 5×5 第 1 關一路玩到 10×10 最後一關，進度存在手機裡，可以繼續或重新開始
-/// - 提示每局一次（懲罰依方格大小），提示後按鈕變成「放棄」；超過 10 分鐘 + 懲罰時跳出選項
-/// - 排行榜只看時間：全部（全破總時間）、單局（每一關）
+/// - 選關：提示每局一次（懲罰依方格大小）；超過 10 分鐘 + 懲罰時跳出選項
+/// - 正規遊戲（闖關）：沒有時間上限，免費提示用完可看廣告拿（每關一次），每 10 分鐘問一次要不要提示
+/// - 排行榜：闖關全破先比提示總數、再比總時間；沒全破比過到第幾關（RunResult）
 /// 存檔 key：「CubePuzzle.progress.v3」「CubePuzzle.boards.v2」「CubePuzzle.settings.mode」
 ///          「SquarePuzzle.campaign.v1」「SquarePuzzle.history.v1」「SquarePuzzle.personalBests.v1」
 final class GameScene: SKScene {
@@ -59,6 +60,8 @@ final class GameScene: SKScene {
     private var hintPenaltyApplied: Double = 0
     /// 已經主動問過要不要提示
     private var hintOffered = false
+    /// 闖關：已經提醒到第幾個 10 分鐘（不存檔；接著玩時從目前時間算起，不會一進來就跳）
+    private var hintReminderSlot = 0
     /// 已超過「10 分鐘 + 提示懲罰」：這局成績固定為上限
     private var scoreCapped = false
     /// 這一局的電腦難度（普通模式才算；背景計算，算好前是 nil）
@@ -567,6 +570,7 @@ final class GameScene: SKScene {
             hintPenaltyApplied = saved.hintPenaltySeconds
                 ?? (saved.hintCount > 0 && !saved.hintPenaltyWaived ? rules.penaltySeconds : 0)
             hintOffered = saved.hintOffered
+            hintReminderSlot = Int(saved.elapsed / CampaignRules.hintReminderSeconds)
             scoreCapped = saved.scoreCapped
             awaitingStart = !saved.started   // 已經開始玩但沒破關的，直接繼續
             puzzleID = saved.puzzleID ?? UUID().uuidString
@@ -577,6 +581,7 @@ final class GameScene: SKScene {
             hintPenaltyWaived = false
             hintPenaltyApplied = 0
             hintOffered = false
+            hintReminderSlot = 0
             scoreCapped = false
             awaitingStart = true             // 新的一局：先問要不要玩
             puzzleID = UUID().uuidString
@@ -630,7 +635,11 @@ final class GameScene: SKScene {
     }
 
     private func makeNewPieces() -> [SavedPiece] {
-        let solutions = PuzzleGenerator.generate(gridSize: n, pieces: level.pieceCount)
+        let solutions = PuzzleGenerator.generate(gridSize: n, pieces: level.pieceCount,
+                                                 minCells: LevelCatalog.minCells(gridSize: n),
+                                                 // 教學關不套用大板塊規則
+                                                 bigPieces: playContext == .tutorial ? nil
+                                                     : LevelCatalog.bigPieceBands(for: level))
         let hueOffset = Double.random(in: 0..<1)
         let hues = (0..<solutions.count).map {
             (hueOffset + Double($0) / Double(solutions.count)).truncatingRemainder(dividingBy: 1)
@@ -701,10 +710,6 @@ final class GameScene: SKScene {
 
     private func checkWin() {
         guard !isTransitioning, occupancy.allSatisfy({ $0 != nil }) else { return }
-        if isRankedRun && elapsed >= CampaignRules.timeLimitSeconds {
-            runTimedOut()   // 超過 15 分鐘才放上最後一塊：還是算輸
-            return
-        }
         if tutorialStep != nil { finishTutorial() }
         isTransitioning = true
         feedback.clear()
@@ -809,14 +814,18 @@ final class GameScene: SKScene {
             run.completedLevels += 1
             // 闖關排行：每過一關就記一次目前的成績（中途離開也有「過到第幾關」）
             let runRecord: (previous: RunResult?, isNewBest: Bool) = rankedRun
-                ? TimeRankingStore.shared.recordRun(levelsCleared: run.completedLevels, totalMs: run.totalMs)
+                ? TimeRankingStore.shared.recordRun(levelsCleared: run.completedLevels, totalMs: run.totalMs,
+                                                    hintsUsed: run.hintsUsed)
                 : (previous: nil, isNewBest: false)
             if let next = followingIndex {
                 run.levelIndex = next
                 let nextSize = LevelCatalog.levels[next].gridSize
                 let stageUp = nextSize != finishedLevel.gridSize
+                // 進到更大的方格：多送提示。先存好，中途離開也不會重複送
+                var giftHints = 0
                 if rankedRun && stageUp {
-                    run.hintsLeft += CampaignRules.hintsPerNewStage   // 進到更大的方格：多送提示
+                    giftHints = CampaignRules.hintsPerNewStage
+                    run.hintsLeft += giftHints
                 }
                 CampaignStore.save(run)
                 campaignRun = run
@@ -825,9 +834,9 @@ final class GameScene: SKScene {
                 if stageUp {
                     banner.text = L("🎉 進入 %lld×%lld", nextSize, nextSize)
                     lines.append(L("下一關進入 %lld×%lld", nextSize, nextSize))
-                    if rankedRun {
-                        lines.append(L("💡 提示 +%lld（剩 %lld 次）", CampaignRules.hintsPerNewStage, run.hintsLeft))
-                    }
+                }
+                if giftHints > 0 {
+                    lines.append(L("💡 提示 +%lld（剩 %lld 次）", giftHints, run.hintsLeft))
                 }
             } else {
                 // 全破：記錄總時間，清掉這次的進度
@@ -842,10 +851,11 @@ final class GameScene: SKScene {
                 banner.text = L("🎉 全部通關！")
                 lines.append(L("總時間 %@", Self.format(ms: run.totalMs)))
                 if rankedRun {
+                    lines.append(L("共用了 %lld 次提示", run.hintsUsed))
                     if runRecord.isNewBest, runRecord.previous?.isComplete == true {
                         lines.append(L("🏆 全破新紀錄"))
                     } else if let previous = runRecord.previous, previous.isComplete, !runRecord.isNewBest {
-                        lines.append(L("最佳 %@", Self.format(ms: previous.totalMs)))
+                        lines.append(L("最佳 %@", previous.displayText))
                     }
                 }
             }
@@ -866,7 +876,7 @@ final class GameScene: SKScene {
         }
     }
 
-    /// 闖關結束（放棄、超過 15 分鐘）：記錄這一局、清掉這次的進度，顯示「遊戲結束」卡片（重新開始／回主畫面）。
+    /// 闖關結束（放棄）：記錄這一局、清掉這次的進度，顯示「遊戲結束」卡片（重新開始／回主畫面）。
     /// 排行榜的成績（過到第幾關）在每次過關時已經記好了。
     private func endRankedRun(outcome: RoundOutcome, caption: String, animals: [String],
                               content: [PuzzlePiece], scoreMs: Int, hints: Int, gridSize: Int) {
@@ -880,9 +890,7 @@ final class GameScene: SKScene {
         campaignRun = nil
         banner.text = Self.bannerText(for: outcome)
 
-        var lines: [String] = [outcome == .timedOut
-                               ? L("這一關超過 %@", CampaignRules.timeLimitText)
-                               : L("已顯示答案")]
+        var lines: [String] = [L("已顯示答案")]
         let cleared = run?.completedLevels ?? 0
         if cleared > 0 {
             lines.append(L("這次過到第 %lld 關（累計 %@）", cleared, Self.format(ms: run?.totalMs ?? 0)))
@@ -1047,14 +1055,20 @@ final class GameScene: SKScene {
         }
     }
 
-    /// 每秒檢查：玩超過提示懲罰時間 → 主動問要不要提示（這時提示不加時間）；
-    /// 超過「10 分鐘 + 懲罰」→ 跳出三個選項。拖曳中先不打斷，放開後下一秒再跳。
+    /// 每秒檢查：
+    /// - 闖關：每玩 10 分鐘（這關還沒提示過）問一次要不要提示；沒有時間上限
+    /// - 選關：玩超過提示懲罰時間 → 主動問要不要提示（這時提示不加時間）；超過「10 分鐘 + 懲罰」→ 跳出三個選項
+    /// 拖曳中先不打斷，放開後下一秒再跳。
     private func checkTimeTriggers() {
         guard case .playing = phase, !awaitingStart, !isTransitioning, !isModalActive,
               drag == nil, pressedButton == nil, tutorialStep == nil else { return }
         if isRankedRun {
-            // 闖關：超過 15 分鐘就輸（不問提示、沒有懲罰）
-            if elapsed >= CampaignRules.timeLimitSeconds { runTimedOut() }
+            // 闖關：每 10 分鐘問一次（這關用過提示就不再問）
+            let slot = Int(elapsed / CampaignRules.hintReminderSeconds)
+            if slot > hintReminderSlot {
+                hintReminderSlot = slot
+                if hintCount == 0 && hasUnhintedPieces { showRankedHintReminder() }
+            }
             return
         }
         guard penaltiesApply else { return }   // 簡單模式沒有超時、也不主動問提示
@@ -1104,9 +1118,8 @@ final class GameScene: SKScene {
         if playContext == .campaign, let run = campaignRun {
             info += L(" · 總進度 %lld/%lld", levelIndex + 1, LevelCatalog.levels.count)
             if isRankedRun {
-                // 闖關：顯示時間上限與剩下的提示
-                timer = "⏱ \(Self.formatSeconds(elapsed)) / \(Self.formatSeconds(CampaignRules.timeLimitSeconds))"
-                info += L(" · 💡 剩 %lld 次", run.hintsLeft)
+                // 闖關：沒有時間上限；顯示剩下的免費提示與已用的提示總數
+                info += L(" · 💡 剩 %lld · 已用 %lld", run.hintsLeft, run.hintsUsed)
             }
             timer += L("  累計 %@", Self.formatSeconds(Double(run.totalMs) / 1000))
         } else if !mode.recordsTime {
@@ -1547,11 +1560,13 @@ final class GameScene: SKScene {
             tools.append((L("↺ 收回"), colorSecondary, true, { [weak self] in self?.returnAllToTray() }))
             let hintColor = SKColor(red: 0.62, green: 0.48, blue: 0.16, alpha: 1)
             if isRankedRun {
-                // 闖關：每關最多一次，用過就拿掉；次數用完顯示 0、不能按
+                // 闖關：每關最多一次，用過就拿掉；免費次數用完改成看廣告拿（免廣告玩家直接拿）
                 if hintCount == 0 {
                     let left = runHintsLeft
-                    tools.append((L("💡 提示 ×%lld", left), hintColor, left > 0 && hasUnhintedPieces,
-                                  { [weak self] in self?.hintTapped() }))
+                    let title = left > 0
+                        ? L("💡 提示 ×%lld", left)
+                        : (rankedHintNeedsAd ? L("🎬 看廣告提示") : L("💡 提示"))
+                    tools.append((title, hintColor, hasUnhintedPieces, { [weak self] in self?.hintTapped() }))
                     hintToolIndex = tools.count - 1
                 }
             } else if showsTimeoutHint {
@@ -1783,11 +1798,16 @@ final class GameScene: SKScene {
         preview.isHidden = false
     }
 
-    /// 普通模式的正規遊戲（闖關）：提示共用次數、不加時間；放棄或超過 15 分鐘就結束這次遊戲（CampaignRules）
+    /// 普通模式的正規遊戲（闖關）：免費提示共用次數、用完看廣告拿，都不加時間；放棄就結束這次遊戲（CampaignRules）
     private var isRankedRun: Bool { playContext == .campaign && mode.recordsTime && campaignRun != nil }
 
-    /// 這次闖關剩下的提示次數
+    /// 這次闖關剩下的免費提示次數
     private var runHintsLeft: Int { campaignRun?.hintsLeft ?? 0 }
+
+    /// 闖關：免費提示用完後，這次提示要看廣告（購買免廣告的玩家直接拿）
+    private var rankedHintNeedsAd: Bool {
+        runHintsLeft == 0 && GameConfigStore.current.adRequiredForHint && PremiumAccess.showsAds
+    }
 
     /// 提示懲罰、超時只用在普通模式的選關（簡單模式不計時、不上榜；闖關改用 CampaignRules，都關掉）
     private var penaltiesApply: Bool { mode.recordsTime && playContext != .tutorial && !isRankedRun }
@@ -1795,9 +1815,9 @@ final class GameScene: SKScene {
     /// 這次提示不加時間：已經玩超過提示懲罰時間（或成績已經固定為上限）
     private var hintIsPenaltyFree: Bool { scoreCapped || elapsed >= rules.penaltySeconds }
 
-    /// 提示都要看廣告（購買免廣告的玩家除外）
+    /// 提示都要看廣告（購買免廣告的玩家除外）；闖關另外看 rankedHintNeedsAd
     private var hintNeedsAd: Bool {
-        playContext != .tutorial && !isRankedRun   // 闖關的提示次數有限，不用看廣告
+        playContext != .tutorial && !isRankedRun
             && GameConfigStore.current.adRequiredForHint && PremiumAccess.showsAds
     }
 
@@ -1957,8 +1977,8 @@ final class GameScene: SKScene {
             note = L("卡片消失後才開始計時")
         }
         if isRankedRun {
-            // 闖關：時間上限與剩下的提示
-            note += " · " + L("限時 %@ · 💡 剩 %lld 次", CampaignRules.timeLimitText, runHintsLeft)
+            // 闖關：剩下的免費提示
+            note += " · " + L("💡 免費提示剩 %lld 次", runHintsLeft)
         }
         // 沒有按鈕、也不顯示提示文字：2 秒後自動開始（startLevel 排好），或點畫面任何地方提早開始
         label(note, font: AppFont.regular, size: 13, color: BrandArtwork.muted, y: y)
@@ -2345,18 +2365,7 @@ final class GameScene: SKScene {
         guard case .playing = phase, drag == nil, !isTransitioning, !awaitingStart,
               hintCount == 0, hasUnhintedPieces else { return }
         if isRankedRun {
-            // 闖關：不用看廣告、不加時間；整次遊戲共用次數，每關最多一次
-            let left = runHintsLeft
-            guard left > 0 else { return }
-            let message = L("會用半透明色塊標出至少 %lld 塊板塊的正確位置，不加時間。", rules.minHintPieces) + "\n"
-                + L("這次遊戲還有 %lld 次提示，每關只能用一次；進到更大的方格會再多 1 次。", left)
-            let currentPuzzle = puzzleID
-            confirmWithAd(title: L("提示"), message: message, confirmTitle: L("用 1 次提示"),
-                          requiresAd: false) { [weak self] in
-                guard let self, case .playing = self.phase, self.puzzleID == currentPuzzle,
-                      !self.isTransitioning, self.hintCount == 0, self.runHintsLeft > 0 else { return }
-                self.applyHint(batches: 1)
-            }
+            askRankedHint(title: L("提示"), cancelTitle: nil)
             return
         }
         let needsAd = hintNeedsAd
@@ -2385,6 +2394,41 @@ final class GameScene: SKScene {
                   !self.isTransitioning, self.hintCount == 0 else { return }
             self.applyHint(batches: 1)
         }
+    }
+
+    /// 闖關的提示：先用免費次數；用完後看廣告拿（免廣告玩家直接拿）。都不加時間、每關最多一次，
+    /// 都算進這次遊戲的提示總數（全破排行先比提示總數）
+    private func askRankedHint(title: String, cancelTitle: String?, intro: String? = nil) {
+        guard let run = campaignRun else { return }
+        let left = run.hintsLeft
+        let needsAd = rankedHintNeedsAd
+        var message = intro.map { $0 + "\n" } ?? ""
+        if left > 0 {
+            message += L("會用半透明色塊標出至少 %lld 塊板塊的正確位置，不加時間。", rules.minHintPieces) + "\n"
+                + L("還有 %lld 次免費提示，每關只能用一次；進到更大的方格會再多 1 次。", left)
+        } else {
+            message += (needsAd
+                ? L("免費提示用完了。看一段廣告，就會標出至少 %lld 塊板塊的正確位置，不加時間。", rules.minHintPieces)
+                : L("免費提示用完了。仍然可以拿提示，會標出至少 %lld 塊板塊的正確位置，不加時間。", rules.minHintPieces))
+                + "\n" + L("每關只能用一次。")
+        }
+        message += "\n" + L("全部通關的排行會先比提示次數（這次已用 %lld 次）。", run.hintsUsed)
+        let confirmTitle = left > 0 ? L("用 1 次提示") : (needsAd ? L("看廣告取得提示") : L("取得提示"))
+        let currentPuzzle = puzzleID
+        confirmWithAd(title: title, message: message, confirmTitle: confirmTitle, cancelTitle: cancelTitle,
+                      requiresAd: left == 0 && needsAd,
+                      onCancel: { [weak self] in self?.layout() }) { [weak self] in
+            guard let self, case .playing = self.phase, self.puzzleID == currentPuzzle,
+                  !self.isTransitioning, self.isRankedRun, self.hintCount == 0, self.hasUnhintedPieces else { return }
+            self.applyHint(batches: 1)
+        }
+    }
+
+    /// 闖關：每玩 10 分鐘（這關還沒用過提示）問一次要不要提示
+    private func showRankedHintReminder() {
+        let minutes = Int(elapsed / 60)
+        askRankedHint(title: L("需要提示嗎？"), cancelTitle: L("不用，繼續玩"),
+                      intro: L("這一關已經玩了 %lld 分鐘。", minutes))
     }
 
     /// 玩超過提示懲罰時間：主動問要不要提示（這時提示不加時間，只問一次；一樣要看廣告）
@@ -2477,12 +2521,6 @@ final class GameScene: SKScene {
         }
     }
 
-    /// 闖關：這一關超過 15 分鐘就輸，顯示答案後結束這次遊戲
-    private func runTimedOut() {
-        guard case .playing = phase, !isTransitioning, isRankedRun else { return }
-        revealSolution(outcome: .timedOut)
-    }
-
     /// 「放棄」（隨時都可以按）：顯示答案；普通模式成績以 10 分鐘 + 提示懲罰計算
     private func giveUpTapped() {
         guard case .playing = phase, drag == nil, !isTransitioning, !awaitingStart else { return }
@@ -2539,8 +2577,9 @@ final class GameScene: SKScene {
         hintCount += max(1, batches)
         hintOffered = true
         if isRankedRun, var run = campaignRun {
-            // 闖關：從這次遊戲的提示次數扣掉（先存好，中途離開也不會多出來）
-            run.hintsLeft -= 1
+            // 闖關：有免費次數先扣免費的（沒有就是看廣告拿的）；不管哪種都算進提示總數。先存好，中途離開也不會少算
+            if run.hintsLeft > 0 { run.hintsLeft -= 1 }
+            run.hintsUsed += 1
             campaignRun = run
             CampaignStore.save(run)
         }

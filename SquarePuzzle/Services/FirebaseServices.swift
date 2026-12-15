@@ -199,10 +199,10 @@ enum FirebaseBootstrap {
 }
 
 #if canImport(FirebaseRemoteConfig)
-/// Remote Config：參數 key「game_config_v2」，值為 GameConfig 的 JSON（缺的欄位用預設值）。
-/// 舊版的「game_config」（9×9 到 13 塊、10×10 到 15 塊、舊提示規則）不再讀取。
+/// Remote Config：參數 key「game_config_v3」，值為 GameConfig 的 JSON（缺的欄位用預設值）。
+/// 舊版的「game_config」「game_config_v2」（24 關）不再讀取，舊版 App 照樣讀自己的 key，互不影響。
 final class FirebaseRemoteConfigProvider: GameConfigProvider {
-    static let parameterKey = "game_config_v2"
+    static let parameterKey = "game_config_v3"
 
     func fetchConfig() async -> GameConfig? {
         let remoteConfig = RemoteConfig.remoteConfig()
@@ -224,10 +224,10 @@ final class FirebaseRemoteConfigProvider: GameConfigProvider {
         }
         do {
             let config = try JSONDecoder().decode(GameConfig.self, from: data)
-            debugLog("Remote Config 已取得 game_config（\(config.stages.count) 個階段），下次啟動生效")
+            debugLog("Remote Config 已取得 \(Self.parameterKey)（\(config.stages.count) 個階段），下次啟動生效")
             return config
         } catch {
-            debugLog("game_config JSON 格式錯誤：\(error)")
+            debugLog("\(Self.parameterKey) JSON 格式錯誤：\(error)")
             return nil
         }
     }
@@ -246,9 +246,10 @@ nonisolated final class SquareAppCheckProviderFactory: NSObject, AppCheckProvide
 #if canImport(FirebaseFirestore)
 /// 動物拼拼排行榜（每個玩家只留最好的一次，文件 id = 自己的 uid）：
 /// rankings/{version}/runs/{uid}
-///     playerID, nickname, version, levelsCleared, levelCount, timeMs, rankScore, updatedAt
+///     playerID, nickname, version, levelsCleared, levelCount, timeMs, hintsUsed, rankScore, updatedAt
 /// - levelsCleared：正規遊戲（普通模式）過了幾關；= levelCount 就是全破，timeMs 是全破總時間
-/// - rankScore = levelsCleared × 10^10 − timeMs：越大越前面（單一欄位排序，不用建索引）
+/// - hintsUsed：這次遊戲總共用了幾次提示（免費 + 看廣告）
+/// - rankScore = levelsCleared × 10^13 −（全破才扣 hintsUsed × 10^10）− timeMs：越大越前面（單一欄位排序，不用建索引）
 /// version = RankingVersion.current（關卡組 + 計分規則），改了任何一項就是新的排行榜
 final class FirestoreRankingService: RankingService {
     private var db: Firestore { Firestore.firestore() }
@@ -261,7 +262,8 @@ final class FirestoreRankingService: RankingService {
         guard let cleared = data["levelsCleared"] as? Int, cleared > 0,
               let timeMs = data["timeMs"] as? Int, timeMs > 0,
               let count = data["levelCount"] as? Int, count > 0 else { return nil }
-        return RunResult(levelsCleared: cleared, totalMs: timeMs, levelCount: count)
+        let hints = data["hintsUsed"] as? Int ?? 0
+        return RunResult(levelsCleared: cleared, totalMs: timeMs, levelCount: count, hintsUsed: hints)
     }
 
     func uploadRun(_ result: RunResult, version: String, nickname: String, playerID: String) async -> Bool {
@@ -282,6 +284,7 @@ final class FirestoreRankingService: RankingService {
                 "levelsCleared": best.levelsCleared,
                 "levelCount": best.levelCount,
                 "timeMs": best.totalMs,
+                "hintsUsed": min(max(best.hintsUsed, 0), RunResult.maxHints),
                 "rankScore": best.rankScore,
                 "updatedAt": FieldValue.serverTimestamp(),
             ]

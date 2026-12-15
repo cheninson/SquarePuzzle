@@ -177,16 +177,16 @@ struct RoundRules {
 }
 
 /// 正規遊戲（普通模式）的闖關規則：
-/// - 提示：一開始 3 次，整次遊戲共用；每關最多用 1 次；每進到更大的方格（例如 5×5 → 6×6）多送 1 次。提示不加時間。
-/// - 放棄、單局超過 15 分鐘：這次遊戲直接結束，不會進下一關。
-/// - 排行榜：全破的比總時間，沒全破的比過到第幾關（RunResult）。
+/// - 提示：一開始 3 次免費，整次遊戲共用；每進到更大的方格（例如 5×5 → 6×6）多送 1 次。
+///   免費次數用完後可以看廣告拿提示（免廣告玩家直接拿）。不管哪一種，每關最多 1 次、都不加時間，都算進提示總數。
+/// - 沒有時間上限；每玩 10 分鐘（這關還沒用過提示時）問一次要不要提示。
+/// - 放棄：這次遊戲直接結束，不會進下一關。
+/// - 排行榜：全破的先比提示總數（少的在前）再比總時間，沒全破的比過到第幾關、再比時間（RunResult）。
 enum CampaignRules {
     static let startingHints = 3
     static let hintsPerNewStage = 1
-    /// 單局時間上限（秒）：超過就輸
-    static let timeLimitSeconds: Double = 15 * 60
-
-    static var timeLimitText: String { RoundRules.durationText(timeLimitSeconds) }
+    /// 每玩這麼久（秒）提醒一次要不要提示
+    static let hintReminderSeconds: Double = 10 * 60
 }
 
 /// 一局怎麼結束的
@@ -195,7 +195,7 @@ enum RoundOutcome: String, Codable {
     case clearedLate     // 超過上限後才拼完（成績 = 上限）
     case gaveUp          // 放棄（成績 = 上限；正規遊戲普通模式：這次遊戲結束）
     case revealed        // 超時後選「看結果」（成績 = 上限）
-    case timedOut        // 正規遊戲普通模式：單局超過 15 分鐘，這次遊戲結束
+    case timedOut        // 舊版正規遊戲：單局超過 15 分鐘就結束（已取消，只留給舊紀錄顯示）
 
     var isCapped: Bool { self != .cleared }
 
@@ -285,11 +285,24 @@ enum LevelCatalog {
     static let stages: [(gridSize: Int, pieces: ClosedRange<Int>)] =
         GameConfigStore.current.stages.map { ($0.gridSize, $0.minPieces...$0.maxPieces) }
 
+    /// 各方格大小每塊板塊最少幾格（GameConfig.Stage.minCells；表裡沒有的大小，例如教學關，用預設公式）
+    static func minCells(gridSize n: Int) -> Int {
+        GameConfigStore.current.stages.first { $0.gridSize == n }?.minCells
+            ?? GameConfig.Stage.defaultMinCells(gridSize: n)
+    }
+
+    /// 這一關的大板塊規則（換算成格數）；沒有設定或在排除名單裡就是 nil
+    static func bigPieceBands(for level: LevelSpec) -> PuzzleGenerator.BigPieceBands? {
+        guard let rule = GameConfigStore.current.bigPieceRule,
+              !rule.excludedLevels.contains(level.id) else { return nil }
+        return PuzzleGenerator.BigPieceBands(rule: rule, gridSize: level.gridSize)
+    }
+
     static let levels: [LevelSpec] = stages.flatMap { stage in
         stage.pieces.map { LevelSpec(gridSize: stage.gridSize, pieceCount: $0) }
     }
 
-    /// 這組關卡的代號，例：5x4-7_6x6-9_7x7-10_8x8-11_9x9-12_10x10-13。
+    /// 這組關卡的代號，例：5x4-6_6x6-8_7x7-9_8x8-10_9x9-11_10x10-12。
     /// 「全部」排行榜依這個分開：用 Remote Config 改了關卡，就會自動換一個新的排行榜。
     static let rankingSetID: String = stages
         .map { "\($0.gridSize)x\($0.pieces.lowerBound)-\($0.pieces.upperBound)" }
@@ -499,7 +512,11 @@ struct Progress: Codable {
     }
 }
 
-/// 把 n×n 方格隨機切成 k 塊彼此相連的板塊，每塊 1 ~ (n²-2n) 格，且任兩塊形狀不同（旋轉後也不重合）。
+/// 把 n×n 方格隨機切成 k 塊彼此相連的板塊，每塊 minCells ~ (n²-2n) 格，且任兩塊形狀不同（旋轉後也不重合）。
+/// 成長時還沒長到 minCells 的板塊優先長，所以幾乎每次都能達到最少格數，不用大量重試
+/// （模擬：10×10 · 13 塊（現在已拿掉）、最少 6 格，中位數約 13 次嘗試、最差約 70 次）。
+/// 有大板塊規則時，指定 1～2 塊在長到最少格數之後優先長到目標格數（長到就停），再檢查規則
+/// （模擬：加上大板塊規則後，現有 18 關裡最難的 6×6 · 8 塊中位數約 12 次、最差約 100 次）。
 enum PuzzleGenerator {
     /// 一塊板塊的正解：cells 為正解方向（已正規化），origin 為外框左上角在盤面上的格子。
     struct Solution {
@@ -507,32 +524,96 @@ enum PuzzleGenerator {
         let origin: Cell
     }
 
-    static func generate(gridSize n: Int, pieces k: Int) -> [Solution] {
+    /// 大板塊規則換算成格數：至少一塊落在 single，或最大兩塊合計落在 pair（兩個都有時任一個符合就行）
+    struct BigPieceBands: Equatable {
+        let single: ClosedRange<Int>?
+        let pair: ClosedRange<Int>?
+
+        init?(rule: GameConfig.BigPieceRule, gridSize n: Int) {
+            // 1.4 × 5 在浮點數是 7.000000000000001：先扣一點點再無條件進位，避免變成 8
+            func band(_ low: Double, _ high: Double) -> ClosedRange<Int>? {
+                let lower = max(1, Int((low * Double(n) - 1e-9).rounded(.up)))
+                let upper = Int((high * Double(n) + 1e-9).rounded(.down))
+                return lower <= upper ? lower...upper : nil
+            }
+            single = band(rule.singleMin, rule.singleMax)
+            pair = band(rule.pairMin, rule.pairMax)
+            if single == nil && pair == nil { return nil }
+        }
+
+        func isSatisfied(by sizes: [Int]) -> Bool {
+            if let single, sizes.contains(where: { single.contains($0) }) { return true }
+            let top = sizes.sorted(by: >)
+            if let pair, top.count >= 2, pair.contains(top[0] + top[1]) { return true }
+            return false
+        }
+    }
+
+    static func generate(gridSize n: Int, pieces k: Int, minCells: Int = 1,
+                         bigPieces: BigPieceBands? = nil) -> [Solution] {
         let total = n * n
         let k = min(max(k, 1), total)
         let cap = max(1, n * n - 2 * n)
+        // 最少格數 × 塊數不能超過盤面，也不能超過單塊上限
+        let minCells = min(max(minCells, 1), total / k, cap)
+        // 大板塊規則：先試一段時間（最多 5000 次或 0.3 秒）；生不出來就不套用，照一般方式出題
+        if let bigPieces, k >= 2 {
+            let bigDeadline = Date().addingTimeInterval(0.3)
+            var bigTries = 0
+            while bigTries < 5000 && Date() < bigDeadline {
+                bigTries += 1
+                if let result = attempt(n: n, k: k, cap: cap, minCells: minCells, bigPieces: bigPieces),
+                   allDistinct(result.map(\.cells)) { return result }
+            }
+        }
         // 形狀不重複：目前各關卡通常幾十次內就成功；保險起見以時間為上限（最多約 1.5 秒）重試。
         var fallback: [Solution]?
         let deadline = Date().addingTimeInterval(1.5)
         var tries = 0
         while tries < 2000 || Date() < deadline {
             tries += 1
-            guard let result = attempt(n: n, k: k, cap: cap) else { continue }
+            guard let result = attempt(n: n, k: k, cap: cap, minCells: minCells) else { continue }
             if allDistinct(result.map(\.cells)) { return result }
             if fallback == nil { fallback = result }
         }
         if let fallback { return fallback } // 極罕見：退而求其次，允許重複形狀
-        // 理論上不會走到這裡；保底：不設上限（必定成功）
-        return attempt(n: n, k: k, cap: total)
+        // 理論上不會走到這裡；保底：不設上限、不限最少格數（必定成功）
+        return attempt(n: n, k: k, cap: total, minCells: 1)
             ?? [Solution(cells: (0..<total).map { Cell(c: $0 % n, r: $0 / n) }, origin: Cell(c: 0, r: 0))]
     }
 
-    private static func attempt(n: Int, k: Int, cap: Int) -> [Solution]? {
+    private static func attempt(n: Int, k: Int, cap: Int, minCells: Int,
+                                bigPieces: BigPieceBands? = nil) -> [Solution]? {
         let total = n * n
         var owner = Array(repeating: -1, count: total)
         var regions: [[Int]] = []
         // 每塊一個隨機「成長速度」，讓板塊大小有大有小
         let weights = (0..<k).map { _ in Double.random(in: 0.25...1.75) }
+        // 大板塊：第 0 塊（或第 0、1 塊）的目標格數；長到目標就停。起點是隨機撒的，所以第幾塊不影響位置
+        var target = Array(repeating: minCells, count: k)
+        var limit = Array(repeating: cap, count: k)
+        if let bigPieces {
+            let usePair: Bool
+            switch (bigPieces.single, bigPieces.pair) {
+            case (.some, .some): usePair = Bool.random()
+            case (nil, .some): usePair = true
+            default: usePair = false
+            }
+            if usePair, let pair = bigPieces.pair, k >= 2 {
+                let sum = Int.random(in: pair)
+                let lower = (sum + 1) / 2   // 第 0 塊是比較大的那塊
+                var upper = sum - minCells
+                if let single = bigPieces.single { upper = min(upper, single.upperBound) }
+                upper = max(upper, lower)
+                let first = min(Int.random(in: lower...upper), cap)
+                let second = min(max(sum - first, 1), cap)
+                target[0] = first; limit[0] = first
+                target[1] = second; limit[1] = second
+            } else if let single = bigPieces.single {
+                let size = min(Int.random(in: single), cap)
+                target[0] = size; limit[0] = size
+            }
+        }
 
         for (i, idx) in Array(0..<total).shuffled().prefix(k).enumerated() {
             owner[idx] = i
@@ -542,7 +623,7 @@ enum PuzzleGenerator {
         var remaining = total - k
         while remaining > 0 {
             var growable: [(region: Int, frontier: [Int])] = []
-            for (i, cells) in regions.enumerated() where cells.count < cap {
+            for (i, cells) in regions.enumerated() where cells.count < limit[i] {
                 var frontier = Set<Int>()
                 for idx in cells {
                     for nb in neighbors(of: idx, n: n) where owner[nb] == -1 { frontier.insert(nb) }
@@ -550,6 +631,15 @@ enum PuzzleGenerator {
                 if !frontier.isEmpty { growable.append((i, Array(frontier))) }
             }
             guard !growable.isEmpty else { return nil } // 被卡住，重來
+            // 還沒長到最少格數的板塊優先長（都長到了才照各自的成長速度）
+            let small = growable.filter { regions[$0.region].count < minCells }
+            if !small.isEmpty {
+                growable = small
+            } else {
+                // 接著讓大板塊長到目標格數
+                let big = growable.filter { regions[$0.region].count < target[$0.region] }
+                if !big.isEmpty { growable = big }
+            }
 
             let sum = growable.reduce(0) { $0 + weights[$1.region] }
             var roll = Double.random(in: 0..<sum)
@@ -563,7 +653,12 @@ enum PuzzleGenerator {
             regions[pick.region].append(cell)
             remaining -= 1
         }
-        return regions.map { region in
+        // 被別的板塊包住、沒長到最少格數：重來
+        guard regions.allSatisfy({ $0.count >= minCells }) else { return nil }
+        // 大板塊規則看實際格數（別的板塊可能長得比指定的還大）
+        if let bigPieces, !bigPieces.isSatisfied(by: regions.map(\.count)) { return nil }
+        // 打亂順序：指定的大板塊不會總是排在托盤第一個
+        return regions.shuffled().map { region in
             let cells = region.map { Cell(c: $0 % n, r: $0 / n) }
             let origin = Cell(c: cells.map(\.c).min() ?? 0, r: cells.map(\.r).min() ?? 0)
             return Solution(cells: PieceShape.normalized(cells), origin: origin)

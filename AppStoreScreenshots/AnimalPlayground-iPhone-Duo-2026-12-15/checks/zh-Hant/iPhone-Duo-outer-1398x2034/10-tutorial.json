@@ -1,0 +1,29 @@
+{
+  "pieceCount": 3,
+  "checks": [
+    "Current three-game playground UI; real renderer; isolated sample data; no backend or ad requests",
+    "Independent 5x5 three-piece tutorial; no ranking or campaign score"
+  ],
+  "width": 466,
+  "timerRunning": false,
+  "rightInset": 84,
+  "awaitingStart": false,
+  "hintsRemaining": 0,
+  "bottomInset": 92,
+  "pid": 87416,
+  "hintsUsed": 0,
+  "lockedPieces": 0,
+  "previewStyle": "full-piece-card-auto-start-2s",
+  "gridSize": 5,
+  "pieceSizes": [
+    13,
+    8,
+    4
+  ],
+  "rankedRun": false,
+  "topInset": 0,
+  "height": 678,
+  "leftInset": 0,
+  "captureDate": "2026-12-15",
+  "campaignLevels": 18
+}

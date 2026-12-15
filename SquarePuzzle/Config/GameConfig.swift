@@ -8,6 +8,38 @@ struct GameConfig: Codable, Equatable {
         var gridSize: Int
         var minPieces: Int
         var maxPieces: Int
+        /// 每塊板塊最少幾格（預設 = 邊長 − 4：5×5 1 格、6×6 2 格 … 10×10 6 格）
+        var minCells: Int
+
+        static func defaultMinCells(gridSize n: Int) -> Int { max(1, n - 4) }
+
+        init(gridSize: Int, minPieces: Int, maxPieces: Int, minCells: Int? = nil) {
+            self.gridSize = gridSize
+            self.minPieces = minPieces
+            self.maxPieces = maxPieces
+            self.minCells = minCells ?? Self.defaultMinCells(gridSize: gridSize)
+        }
+
+        // 舊的快取、遠端設定沒有 minCells：用預設值
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            let n = try c.decode(Int.self, forKey: .gridSize)
+            let low = try c.decode(Int.self, forKey: .minPieces)
+            let high = try c.decode(Int.self, forKey: .maxPieces)
+            let cells = try c.decodeIfPresent(Int.self, forKey: .minCells)
+            self.init(gridSize: n, minPieces: low, maxPieces: high, minCells: cells)
+        }
+    }
+
+    /// 大板塊規則：每關至少一塊的格數落在「邊長 × singleMin ~ singleMax」，
+    /// 或最大的兩塊加起來落在「邊長 × pairMin ~ pairMax」。
+    /// excludedLevels 裡的關卡（id，例如 "6x6-9"）不套用；生成時試一段時間生不出來也會不套用。
+    struct BigPieceRule: Codable, Equatable {
+        var singleMin: Double
+        var singleMax: Double
+        var pairMin: Double
+        var pairMax: Double
+        var excludedLevels: [String]
     }
 
     /// 各方格大小的提示規則
@@ -44,6 +76,8 @@ struct GameConfig: Codable, Equatable {
     var freeHintMinPieces: Int
     /// 這類關卡每關前幾次提示不用看廣告
     var freeHintsPerLevel: Int
+    /// 大板塊規則（nil = 不套用）
+    var bigPieceRule: BigPieceRule?
 
     static let defaultHintRules: [HintRule] = [
         HintRule(gridSize: 5, penaltyMinutes: 2, minPieces: 2),
@@ -55,13 +89,14 @@ struct GameConfig: Codable, Equatable {
     ]
 
     static let `default` = GameConfig(
+        // 2026-12-15：每個方格拿掉最後一關（24 關 → 18 關）
         stages: [
-            Stage(gridSize: 5, minPieces: 4, maxPieces: 7),
-            Stage(gridSize: 6, minPieces: 6, maxPieces: 9),
-            Stage(gridSize: 7, minPieces: 7, maxPieces: 10),
-            Stage(gridSize: 8, minPieces: 8, maxPieces: 11),
-            Stage(gridSize: 9, minPieces: 9, maxPieces: 12),
-            Stage(gridSize: 10, minPieces: 10, maxPieces: 13),
+            Stage(gridSize: 5, minPieces: 4, maxPieces: 6),
+            Stage(gridSize: 6, minPieces: 6, maxPieces: 8),
+            Stage(gridSize: 7, minPieces: 7, maxPieces: 9),
+            Stage(gridSize: 8, minPieces: 8, maxPieces: 10),
+            Stage(gridSize: 9, minPieces: 9, maxPieces: 11),
+            Stage(gridSize: 10, minPieces: 10, maxPieces: 12),
         ],
         easyPresetFraction: 1.0 / 3,
         normalPresetMin: 1.0 / 3,
@@ -77,7 +112,11 @@ struct GameConfig: Codable, Equatable {
         // 間距：1→2 星 0.5、2→3 星 1、3→4 星 2、4→5 星 3 個單位
         starThresholds: [1, 1.5, 2.5, 4.5],
         freeHintMinPieces: 10,       // 10 塊以上的關卡
-        freeHintsPerLevel: 1         // 第 1 次提示不用看廣告
+        freeHintsPerLevel: 1,        // 第 1 次提示不用看廣告
+        // 一塊 1.4~1.6 倍邊長，或最大兩塊合計 2~2.4 倍邊長。
+        // 18 關全部套用（原本排除的 6×6 · 9 塊已經拿掉；要排除某關就把 id 寫進 excludedLevels）
+        bigPieceRule: BigPieceRule(singleMin: 1.4, singleMax: 1.6, pairMin: 2.0, pairMax: 2.4,
+                                   excludedLevels: [])
     )
 
     /// 某個方格大小的提示規則；表裡沒有的大小用公式推算（懲罰 = 邊長 − 3 分鐘）
@@ -93,7 +132,9 @@ struct GameConfig: Codable, Equatable {
             let n = min(max(s.gridSize, 3), 12)
             let low = min(max(s.minPieces, 1), n * n)
             let high = min(max(s.maxPieces, low), n * n)
-            return Stage(gridSize: n, minPieces: low, maxPieces: high)
+            // 最少格數 × 最多塊數不能超過盤面
+            let cells = min(max(s.minCells, 1), max(1, (n * n) / high))
+            return Stage(gridSize: n, minPieces: low, maxPieces: high, minCells: cells)
         }
         if c.stages.isEmpty { c.stages = GameConfig.default.stages }
 
@@ -117,6 +158,13 @@ struct GameConfig: Codable, Equatable {
         if !thresholdsValid { c.starThresholds = GameConfig.default.starThresholds }
         c.freeHintMinPieces = max(1, freeHintMinPieces)
         c.freeHintsPerLevel = max(0, freeHintsPerLevel)
+        if var rule = bigPieceRule {
+            rule.singleMin = max(0, rule.singleMin)
+            rule.singleMax = max(rule.singleMax, rule.singleMin)
+            rule.pairMin = max(0, rule.pairMin)
+            rule.pairMax = max(rule.pairMax, rule.pairMin)
+            c.bigPieceRule = rule
+        }
         return c
     }
 }
@@ -141,16 +189,25 @@ extension GameConfig {
         starThresholds = try c.decodeIfPresent([Double].self, forKey: .starThresholds) ?? d.starThresholds
         freeHintMinPieces = try c.decodeIfPresent(Int.self, forKey: .freeHintMinPieces) ?? d.freeHintMinPieces
         freeHintsPerLevel = try c.decodeIfPresent(Int.self, forKey: .freeHintsPerLevel) ?? d.freeHintsPerLevel
+        // 遠端寫 "bigPieceRule": null 就是關掉；沒寫這個欄位才用預設值
+        if c.contains(.bigPieceRule) {
+            bigPieceRule = try c.decodeIfPresent(BigPieceRule.self, forKey: .bigPieceRule)
+        } else {
+            bigPieceRule = d.bigPieceRule
+        }
     }
 }
 
 /// 目前生效的設定：啟動時從快取讀一次，整個執行期間固定不變。
 enum GameConfigStore {
     /// v2：關卡改成 9×9 9~12 塊、10×10 10~13 塊，並換成新的提示規則。
-    /// 換 key 讓舊版存下來的遠端設定（9×9 到 13 塊、10×10 到 15 塊）不再生效。
-    private static let cacheKey = "SquarePuzzle.config.v2"
+    /// v3（2026-12-15）：關卡改成 18 關，遠端參數也換成 game_config_v3；
+    /// 換 key 讓舊版存下來的遠端設定（24 關）不再生效。
+    private static let cacheKey = "SquarePuzzle.config.v3"
+    private static let legacyCacheKeys = ["SquarePuzzle.config.v1", "SquarePuzzle.config.v2"]
 
     static let current: GameConfig = {
+        legacyCacheKeys.forEach { UserDefaults.standard.removeObject(forKey: $0) }
         guard let data = UserDefaults.standard.data(forKey: cacheKey),
               let config = try? JSONDecoder().decode(GameConfig.self, from: data) else { return .default }
         return config.validated()

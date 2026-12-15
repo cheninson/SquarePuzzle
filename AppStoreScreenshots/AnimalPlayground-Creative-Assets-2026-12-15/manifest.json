@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-15",
+  "method": "Built-in image_gen; Swift CoreGraphics opaque sRGB export",
+  "app_id": "6841879455",
+  "version": "1.1",
+  "specification": "https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications",
+  "locales": [
+    "en-US",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "design": "Text-free localized shared artwork; header features existing brand characters; search results showcase three game-board compositions.",
+  "prompts": {
+    "header": "Use case: ads-marketing. Asset: App Store product page header for Animal Playground puzzle game. Input 1 is the existing brand illustration reference: preserve its orange tabby kitten, green frog and purple panda identity, brown outlines, pastel soft shaded illustration style, smiling expressions, green puzzle pieces, peach matching tiles and lavender ring. Create a polished NEW wide panoramic header at 3840x1646 pixels, fully opaque warm ivory/peach background with subtle mint and lilac atmosphere. CRITICAL composition: all three animals and their game motifs must be a single compact central group wholly inside x1097–2743 and y493–1154 on the 3840x1646 canvas. This central group should occupy only 40% of canvas width and 38% of canvas height. Large generous empty decorative background extends everywhere else for App Store responsive cropping. Cat in middle, frog left, panda right, playing with puzzle blocks and match tiles, lavender ring softly circles group. Background can have faint oversized pastel block silhouettes and tiny soft sparkles at outer edges. No text, no letters, no app icon square, no badges, no store marks, no device frames, no UI, no watermarks. Keep cute calm friendly game aesthetic. Do not show a checkerboard or black background. Output exact 3840x1646 PNG if possible.",
+    "header_refinement": "Precise layout edit of the provided App Store header. Keep the entire wide panorama background, palette, all three character identities, all puzzle and matching motifs, and no text exactly as in input. ONLY change: uniformly scale the central group (cat, frog, panda, foreground game pieces and purple ring) to 68% of its current width AND height, remaining centered at exact center of canvas. Do not crop or remove anything from the group. The group is currently too tall for the App Store art-safe-area; final group must occupy only 36% of canvas height MAXIMUM, with top around33% and bottom around69% of canvas height. Its width should become about28% of canvas width. Fill the exposed area naturally with the same soft ivory pastel background gradient. Preserve all outer decorative shapes as they are. Output same panoramic aspect ratio, ideally3840x1646, fully opaque PNG.",
+    "search": "Use case: compositing / ads-marketing. Produce an App Store SEARCH RESULTS creative image, exact 3840x2560 landscape 3:2, opaque PNG. Input images 1,2,3 are source screenshots of three real game modes Animal Tiles, Animal Pop, Animal Spin. Composite their GAME BOARD regions into three elegant softly rounded panels on a warm ivory peach background with subtle mint/lavender accents matching the cute animal illustrations. Main central panel is the actual Animal Tiles board from image1, flanked by the actual pastel six-by-six square animal board from image2 at left and circular animal token board from image3 at right. Keep original animal faces and actual board contents intact as direct image crops, do not redraw or invent gameplay or UI. Only crop the board areas, no phone status bar, no menus, no score/header text, no buttons, no screenshot borders. All three boards fit entirely inside the critical central safe area x836–3004 y765–1795. This means generous quiet background fills top and bottom and side outer quarters. Three board panels about 650px square each, center puzzle panel about740px square. Do not add text, letters, headings, badge, logo, device frames, prices, watermarks, medals, arrows, or fictional features. Show the real games as attractive crisp tabletop-like game board crops with very soft shadows, front facing flat. Make the puzzle panel the strongest focal point, other panels slightly smaller but clear. Background can have a few very faint oversized colored block silhouettes at outer corners. This is a tasteful marketing COMPOSITION of actual source game visuals, not a screenshot replacement."
+  },
+  "upload_status": "complete",
+  "submitted_for_review": false,
+  "files": [
+    {
+      "file": "01-header-3840x1646.png",
+      "width": 3840,
+      "height": 1646,
+      "bytes": 3644270,
+      "sha256": "c220574681c80592b8599748ca27a190acc34393237a96d7fbb28a2d914bfb1b"
+    },
+    {
+      "file": "02-search-results-1920x1280.png",
+      "width": 1920,
+      "height": 1280,
+      "bytes": 2181693,
+      "sha256": "ae3d15f2abdbba68ac68be94066d7b4d43a9272910b6b832b5f408dd414f8328"
+    },
+    {
+      "file": "02-search-results-3840x2560.png",
+      "width": 3840,
+      "height": 2560,
+      "bytes": 4955745,
+      "sha256": "eb8bfa2bedd6143d78bb5277d432306182805584985c00f367665406d2992b59"
+    }
+  ],
+  "uploaded_placements": [
+    {
+      "locale": "en-US",
+      "placement": "product-page-header",
+      "file": "01-header-3840x1646.png",
+      "saved_count": 1
+    },
+    {
+      "locale": "en-US",
+      "placement": "search-results",
+      "file": "02-search-results-1920x1280.png",
+      "saved_count": 1
+    },
+    {
+      "locale": "zh-Hant",
+      "placement": "product-page-header",
+      "file": "01-header-3840x1646.png",
+      "saved_count": 1
+    },
+    {
+      "locale": "zh-Hant",
+      "placement": "search-results",
+      "file": "02-search-results-1920x1280.png",
+      "saved_count": 1
+    }
+  ],
+  "inherited_placements": [
+    {
+      "locale": "zh-Hans",
+      "placement": "product-page-header",
+      "inherits_locale": "en-US",
+      "confirmed_in_ui": true
+    },
+    {
+      "locale": "zh-Hans",
+      "placement": "search-results",
+      "inherits_locale": "en-US",
+      "confirmed_in_ui": true
+    }
+  ],
+  "verification": "English and Traditional Chinese header/search counts each 1 after language refetch. Simplified Chinese explicitly shows both English inherited asset notices and search device preview renders the artwork."
+}

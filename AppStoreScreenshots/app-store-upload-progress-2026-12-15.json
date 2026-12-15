@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-15",
+  "app_id": "6841879455",
+  "version": "1.1",
+  "version_status": "準備提交",
+  "submitted_for_review": false,
+  "completed": [
+    {
+      "language": "en-US",
+      "device": "iPhone Dynamic Island medium",
+      "count": 10
+    },
+    {
+      "language": "en-US",
+      "device": "iPhone Dynamic Island large",
+      "count": 8
+    },
+    {
+      "language": "en-US",
+      "device": "iPad 13 inch",
+      "count": 10
+    },
+    {
+      "language": "en-US",
+      "device": "iPhone Duo combined outer/inner",
+      "count": 10
+    },
+    {
+      "language": "zh-Hant",
+      "device": "iPhone Dynamic Island medium",
+      "count": 10
+    },
+    {
+      "language": "zh-Hant",
+      "device": "iPhone Dynamic Island large",
+      "count": 8
+    },
+    {
+      "language": "zh-Hant",
+      "device": "iPhone Duo combined outer/inner",
+      "count": 10
+    },
+    {
+      "language": "zh-Hant",
+      "device": "iPad 13 inch",
+      "count": 10
+    }
+  ],
+  "pending": [],
+  "upload_selection": "Duo allows 10 combined images per language, so selected 5 outer + 5 inner: home, puzzle, pop, spin, opening card.",
+  "duo_selection": [
+    {
+      "language": "en",
+      "file": "01-home-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/01-home.png",
+      "sha256": "898f774b70c65e07ebeb6c18a7f4ba36a975b0dc5cdf013e0e26012ca1decfbf"
+    },
+    {
+      "language": "en",
+      "file": "02-animal-puzzle-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/02-animal-puzzle.png",
+      "sha256": "204f62b7b169bdc4f102263004fd1d3e39efa412dfaa8198aa0e32c4212a45ac"
+    },
+    {
+      "language": "en",
+      "file": "03-animal-pop-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/03-animal-pop.png",
+      "sha256": "5e87e1e8299adac72f76db5cdf41896704065d70ff2cc81aac6eea8aeb2af3af"
+    },
+    {
+      "language": "en",
+      "file": "04-animal-spin-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/04-animal-spin.png",
+      "sha256": "8e944de584773104ca5b907909ade56281998c8c308a280b7fa69c11532833ea"
+    },
+    {
+      "language": "en",
+      "file": "05-before-start-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/07-before-start.png",
+      "sha256": "b81e78dcc9ad8b1f40b97bb36ec7c182dc372e4bd2db3dd7950b8677c217e0c1"
+    },
+    {
+      "language": "en",
+      "file": "06-home-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/01-home.png",
+      "sha256": "35030d997734420e6e2ab59dfcca1bc93ad68d66e34af624534a57d24aa2ebd5"
+    },
+    {
+      "language": "en",
+      "file": "07-animal-puzzle-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/02-animal-puzzle.png",
+      "sha256": "a13bb2212b26b698d91528ecfa47a665f202400249d90931274339563e1b4c72"
+    },
+    {
+      "language": "en",
+      "file": "08-animal-pop-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/03-animal-pop.png",
+      "sha256": "3a9365a6057cc92b25ed149097f8a7b70a15b427ca020f95eaa4829a785ae83f"
+    },
+    {
+      "language": "en",
+      "file": "09-animal-spin-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/04-animal-spin.png",
+      "sha256": "d414dcd0c73332e1ab093b4e36f683a357a963bf20cc4622c022c6f921b5c88e"
+    },
+    {
+      "language": "en",
+      "file": "10-before-start-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/07-before-start.png",
+      "sha256": "7d996e94c7ada67b87e1df3ccd63b0d5388fa8ba7cdebb91c970e50a34c97130"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "01-home-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/01-home.png",
+      "sha256": "21d43d2376a2a0f8bfe339696a282afa049c130b52bda1f382e1bf88def4073b"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "02-animal-puzzle-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/02-animal-puzzle.png",
+      "sha256": "23a929c8d09c957a8b35ac28a5dca78476ab523d982de17916b4b21003195480"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "03-animal-pop-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/03-animal-pop.png",
+      "sha256": "4e6df39a4171b0de8baf3d16aa8e2aab75d400f19000c9dc37d86dc1c401a220"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "04-animal-spin-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/04-animal-spin.png",
+      "sha256": "7bfde3a365aa70c50f6fb77e9ce6c3a857961f27c751dacfb1bd62012ac5d332"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "05-before-start-outer.png",
+      "source": "iPhone-Duo-outer-1398x2034/07-before-start.png",
+      "sha256": "22dc618a60bc0ce7c9920fe7f9f3579497b3593f393c914a5d13efd4321036ab"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "06-home-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/01-home.png",
+      "sha256": "4b37eb0aa1aeb91a92bf7c280718c7925e8cb8fbfc0b8c87ff5dcd9b48c7b422"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "07-animal-puzzle-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/02-animal-puzzle.png",
+      "sha256": "a55bc73f82225e3b241dd0857bf86552c0cabb851f759f0daf8723c8da902a99"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "08-animal-pop-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/03-animal-pop.png",
+      "sha256": "46fdabb30e5d5fe2a9a89eb34762d40cfba9d59a4ed28d6527b7138eaa7b35a8"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "09-animal-spin-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/04-animal-spin.png",
+      "sha256": "d1c46b70cde0a86be723059229874715fe33c62cbb981c80c3305f1ab7a11d0f"
+    },
+    {
+      "language": "zh-Hant",
+      "file": "10-before-start-inner.png",
+      "source": "iPhone-Duo-inner-2007x2853/07-before-start.png",
+      "sha256": "1c66fd25a83e41b30a8d96ce7af30e6f82855e304834d0b3244f575ce9871e32"
+    }
+  ],
+  "upload_status": "complete",
+  "total_uploaded": 76,
+  "verification": "All 8 language/device groups verified saved in App Store Connect; newly uploaded Traditional Chinese groups verified after switching language/device to refetch server state."
+}

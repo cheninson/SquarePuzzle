@@ -109,7 +109,7 @@ struct LeaderboardView: View {
         switch game {
         case .animal:
             let n = LevelCatalog.levels.last?.gridSize ?? 10
-            return L("普通模式從 5×5 第 1 關連續闖關：全部通關（到 %@）的比總時間，還沒全破的比過到第幾關", "\(n)×\(n)")
+            return L("普通模式從 5×5 第 1 關連續闖關：全部通關（到 %@）的先比提示次數（少的在前），再比總時間；還沒全破的比過到第幾關", "\(n)×\(n)")
         case .match3:
             return L("普通模式一局（時間到為止）的最高分數")
         case .gemSpin:

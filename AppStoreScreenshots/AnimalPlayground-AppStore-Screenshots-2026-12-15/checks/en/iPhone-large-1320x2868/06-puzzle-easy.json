@@ -1,0 +1,30 @@
+{
+  "timerRunning": false,
+  "topInset": 62,
+  "hintsUsed": 0,
+  "height": 956,
+  "gridSize": 5,
+  "pieceSizes": [
+    5,
+    7,
+    4,
+    3,
+    6
+  ],
+  "captureDate": "2026-12-15",
+  "pieceCount": 5,
+  "lockedPieces": 0,
+  "leftInset": 0,
+  "bottomInset": 92,
+  "rightInset": 0,
+  "rankedRun": false,
+  "hintsRemaining": 3,
+  "previewStyle": "full-piece-card-auto-start-2s",
+  "pid": 89440,
+  "checks": [
+    "Current three-game playground UI; real renderer; isolated sample data; no backend or ad requests"
+  ],
+  "width": 440,
+  "campaignLevels": 18,
+  "awaitingStart": false
+}

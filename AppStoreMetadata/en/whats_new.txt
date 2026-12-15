@@ -2,4 +2,4 @@ Welcome to Animal Playground, with Animal Tiles, Animal Pop, and Animal Spin in 
 • A new home screen and 15 animal friends.
 • Easy and Normal modes with saved progress in all three games.
 • Illustrated instructions in each game.
-• Updated Animal Tiles pre-start blur and hint timing explanations.
+• Animal Tiles now has 18 campaign levels, free hints, and leaderboards ranked by hints used and total time.

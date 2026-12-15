@@ -22,11 +22,11 @@ COPY = {
 動物遊樂園把三款益智遊戲放進同一個小天地。和 15 種動物朋友一起填滿正方形、交換消除，或轉動軌道找配對。想放鬆一下，還是挑戰自己的最佳紀錄？選擇喜歡的玩法就能開始。
 
 【動物拼拼：每一塊，都有剛好的位置】
-拖曳不同形狀的板塊，填滿盤面，不留空隙、不互相重疊。從 5×5 到 10×10，共 24 關正規挑戰。
+拖曳不同形狀的板塊，填滿盤面，不留空隙、不互相重疊。從 5×5 到 10×10，共 18 關正規挑戰。
 • 簡單模式：板塊方向固定，不用旋轉，依自己的步調慢慢拼。
 • 普通模式：可以旋轉板塊，挑戰完成時間。
-• 開始前只清楚露出部分板塊，其餘保持模糊；按下開始後才揭露全部並計時。
-• 卡關可使用提示，標出部分板塊的正確位置。普通模式的提示加時會隨遊玩時間逐漸減少。
+• 每關開始前先列出這關的所有板塊，卡片消失後才開始計時。
+• 卡關可使用提示，標出部分板塊的正確位置。普通模式的正規挑戰一開始有 3 次免費提示，每進到更大的方格再送 1 次；用完後可觀看獎勵廣告取得提示。
 • 提供教學、選關練習與最近 10 局紀錄重玩。
 
 【動物消消：交換一下，讓可愛連成一線】
@@ -48,12 +48,12 @@ COPY = {
 • 支援 iPhone、iPad，以及繁體中文、簡體中文與英文。
 
 【和大家比一比】
-普通模式參與線上排行：動物拼拼比較正規遊戲全破總時間與單局最佳時間，動物消消與動物轉轉各自比較最佳分數。簡單模式不列入排行榜；動物拼拼的選關練習與紀錄重玩也不更新線上成績。排行榜需要網路連線。
+普通模式參與線上排行：動物拼拼的正規挑戰全部通關時，先比使用提示的次數、再比總時間，還沒全破的比過到第幾關；動物消消與動物轉轉各自比較最佳分數。簡單模式不列入排行榜；動物拼拼的選關練習與紀錄重玩也不更新線上成績。排行榜需要網路連線。
 
-三款遊戲都能免費遊玩，動物拼拼的 24 關正規挑戰也全部免費。App 包含廣告，動物拼拼提示需觀看獎勵廣告；可一次購買「免廣告」移除所有廣告，提示也不用再看廣告。免廣告為一次性購買，非訂閱。
+三款遊戲都能免費遊玩，動物拼拼的 18 關正規挑戰也全部免費。App 包含廣告，動物拼拼的免費提示用完後需觀看獎勵廣告取得提示；可一次購買「免廣告」移除所有廣告，提示也不用再看廣告。免廣告為一次性購買，非訂閱。
 
 今天，就從一個可愛的小挑戰開始。''',
-  'whats_new': '全新動物遊樂園，一次收錄動物拼拼、動物消消與動物轉轉。\n• 新版主畫面與 15 種動物朋友。\n• 三款遊戲皆提供簡單、普通模式與進度保存。\n• 各遊戲新增「？」圖文說明。\n• 更新動物拼拼的開始前模糊預覽與提示計時說明。',
+  'whats_new': '全新動物遊樂園，一次收錄動物拼拼、動物消消與動物轉轉。\n• 新版主畫面與 15 種動物朋友。\n• 三款遊戲皆提供簡單、普通模式與進度保存。\n• 各遊戲新增「？」圖文說明。\n• 動物拼拼改為 18 關正規挑戰，新增免費提示，並以使用提示次數與總時間排行。',
   'iap_name': '免廣告', 'iap_description': '一次購買，移除所有廣告，拼圖提示免看廣告。',
  },
  'en': {
@@ -66,11 +66,11 @@ COPY = {
 Animal Playground brings three puzzle games into one cozy space. Fit blocks into a square, swap animals to make matches, or spin rings to find pairs. Meet 15 animal friends and choose a game to suit your mood.
 
 ANIMAL TILES — FIND THE PERFECT FIT
-Drag shaped pieces onto the board and fill the square without gaps or overlaps. Play through 24 campaign levels, from 5×5 to 10×10.
+Drag shaped pieces onto the board and fill the square without gaps or overlaps. Play through 18 campaign levels, from 5×5 to 10×10.
 • Easy: fixed piece orientations, no rotation, and time to think.
 • Normal: rotate pieces and challenge your completion time.
-• Before you begin, only a few pieces are clear. Tap Start to reveal the rest and start the clock.
-• Hints show where some pieces belong. In Normal mode, the hint time penalty decreases as you play.
+• Each level opens with a card listing all of its pieces. The clock starts when the card closes.
+• Hints show where some pieces belong. A Normal campaign starts with 3 free hints and adds 1 each time you move up to a bigger grid. After that, watch a rewarded ad for a hint.
 • Includes a tutorial, level-select practice, and replays of your last 10 rounds.
 
 ANIMAL POP — SWAP, MATCH, AND COLLECT
@@ -92,12 +92,12 @@ PLAY AT YOUR OWN PACE
 • Made for iPhone and iPad, in English, Traditional Chinese, and Simplified Chinese.
 
 SEE HOW YOU STACK UP
-Normal mode qualifies for online leaderboards. Animal Tiles compares campaign completion and single-level best times. Animal Pop and Animal Spin each compare their own best scores. Easy mode stays off the leaderboards, as do Animal Tiles practice and History replays. Online leaderboards need an internet connection.
+Normal mode qualifies for online leaderboards. Animal Tiles ranks full campaign clears by fewest hints used, then total time; unfinished runs rank by how far they got. Animal Pop and Animal Spin each compare their own best scores. Easy mode stays off the leaderboards, as do Animal Tiles practice and History replays. Online leaderboards need an internet connection.
 
-All three games are free to play, including all 24 Animal Tiles campaign levels. The app contains ads, and Animal Tiles hints require a rewarded ad. An optional, one-time Ad-Free purchase removes all ads and the need to watch ads for hints. Ad-Free is not a subscription.
+All three games are free to play, including all 18 Animal Tiles campaign levels. The app contains ads, and once your free Animal Tiles hints are used up, more hints require a rewarded ad. An optional, one-time Ad-Free purchase removes all ads and the need to watch ads for hints. Ad-Free is not a subscription.
 
 Start with a little challenge. Stay for the cute company.''',
-  'whats_new': 'Welcome to Animal Playground, with Animal Tiles, Animal Pop, and Animal Spin in one app.\n• A new home screen and 15 animal friends.\n• Easy and Normal modes with saved progress in all three games.\n• Illustrated instructions in each game.\n• Updated Animal Tiles pre-start blur and hint timing explanations.',
+  'whats_new': 'Welcome to Animal Playground, with Animal Tiles, Animal Pop, and Animal Spin in one app.\n• A new home screen and 15 animal friends.\n• Easy and Normal modes with saved progress in all three games.\n• Illustrated instructions in each game.\n• Animal Tiles now has 18 campaign levels, free hints, and leaderboards ranked by hints used and total time.',
   'iap_name': 'Ad-Free', 'iap_description': 'Remove all ads, including ads for hints.',
  },
  'zh-Hans': {
@@ -110,11 +110,11 @@ Start with a little challenge. Stay for the cute company.''',
 动物游乐园把三款益智游戏放进同一个小天地。和 15 种动物朋友一起填满正方形、交换消除，或转动轨道找配对。想放松一下，还是挑战自己的最佳纪录？选择喜欢的玩法就能开始。
 
 【动物拼拼：每一块，都有刚好的位置】
-拖动不同形状的板块，填满盘面，不留空隙、不互相重叠。从 5×5 到 10×10，共 24 关正规挑战。
+拖动不同形状的板块，填满盘面，不留空隙、不互相重叠。从 5×5 到 10×10，共 18 关正规挑战。
 • 简单模式：板块方向固定，不用旋转，按自己的节奏慢慢拼。
 • 普通模式：可以旋转板块，挑战完成时间。
-• 开始前只清楚露出部分板块，其余保持模糊；点击开始后才揭露全部并计时。
-• 卡关可使用提示，标出部分板块的正确位置。普通模式的提示加时会随游玩时间逐渐减少。
+• 每关开始前先列出这关的所有板块，卡片消失后才开始计时。
+• 卡关可使用提示，标出部分板块的正确位置。普通模式的正规挑战一开始有 3 次免费提示，每进到更大的方格再送 1 次；用完后可观看奖励广告获取提示。
 • 提供教学、选关练习与最近 10 局纪录重玩。
 
 【动物消消：交换一下，让可爱连成一线】
@@ -136,12 +136,12 @@ Start with a little challenge. Stay for the cute company.''',
 • 支持 iPhone、iPad，以及简体中文、繁体中文与英文。
 
 【和大家比一比】
-普通模式参与在线排行：动物拼拼比较正规游戏全通总时间与单局最佳时间，动物消消与动物转转各自比较最佳分数。简单模式不计入排行榜；动物拼拼的选关练习与纪录重玩也不更新在线成绩。排行榜需要联网。
+普通模式参与在线排行：动物拼拼的正规挑战全部通关时，先比使用提示的次数、再比总时间，还没全通的比过到第几关；动物消消与动物转转各自比较最佳分数。简单模式不计入排行榜；动物拼拼的选关练习与纪录重玩也不更新在线成绩。排行榜需要联网。
 
-三款游戏都能免费游玩，动物拼拼的 24 关正规挑战也全部免费。App 包含广告，动物拼拼提示需观看奖励广告；可一次购买“免广告”移除所有广告，提示也不用再看广告。免广告为一次性购买，非订阅。
+三款游戏都能免费游玩，动物拼拼的 18 关正规挑战也全部免费。App 包含广告，动物拼拼的免费提示用完后需观看奖励广告获取提示；可一次购买“免广告”移除所有广告，提示也不用再看广告。免广告为一次性购买，非订阅。
 
 今天，就从一个可爱的小挑战开始。''',
-  'whats_new': '全新动物游乐园，一次收录动物拼拼、动物消消与动物转转。\n• 新版主画面与 15 种动物朋友。\n• 三款游戏均提供简单、普通模式与进度保存。\n• 各游戏新增“？”图文说明。\n• 更新动物拼拼的开始前模糊预览与提示计时说明。',
+  'whats_new': '全新动物游乐园，一次收录动物拼拼、动物消消与动物转转。\n• 新版主画面与 15 种动物朋友。\n• 三款游戏均提供简单、普通模式与进度保存。\n• 各游戏新增“？”图文说明。\n• 动物拼拼改为 18 关正规挑战，新增免费提示，并以使用提示次数与总时间排行。',
   'iap_name': '免广告', 'iap_description': '一次购买，移除所有广告，拼图提示免看广告。',
  }
 }
@@ -150,10 +150,10 @@ REVIEW = '''Animal Playground contains three games: Animal Tiles, Animal Pop, an
 No manual registration, password, or review account is required. Firebase Authentication creates an anonymous user ID for online leaderboards. Leaderboard names are fixed and system-generated; users cannot enter or edit them. The local player sees only "You" in their own leaderboard rows.
 
 1. From the home screen, select a game. Easy and Normal can be selected from the difficulty control or Settings. Each game has illustrated instructions via the top-right question-mark button.
-2. Animal Tiles has 24 free campaign levels from 5×5 to 10×10. Start reveals blurred pieces and begins timing. Easy uses fixed orientations; Normal permits rotation. The first-launch tutorial, level selection, and History are available.
+2. Animal Tiles has 18 free campaign levels from 5×5 to 10×10. Each level opens with a card listing its pieces; timing begins when the card closes. Easy uses fixed orientations; Normal permits rotation. The first-launch tutorial, level selection, and History are available.
 3. Animal Pop swaps adjacent animals to match three or more. Animal Spin rotates the highlighted ring to match two neighboring animals. Easy is untimed; Normal is timed.
 4. Online rankings require a network connection. Only Normal scores qualify. Animal Tiles practice and History replays do not update online rankings.
-5. The app contains banner, interstitial, and rewarded ads. Animal Tiles hints use rewarded ads. The optional Ad-Free purchase is a non-consumable, not a subscription; all games and campaign levels are accessible without purchasing.
+5. The app contains banner, interstitial, and rewarded ads. A Normal Animal Tiles campaign includes free hints; additional hints (and level-select hints) use rewarded ads. The optional Ad-Free purchase is a non-consumable, not a subscription; all games and campaign levels are accessible without purchasing.
 6. To test the purchase, tap Ad-Free at the top right of the home or game screen. Product ID: com.cheninson.SquarePuzzle.fullversion. After purchase, ads are removed, including the rewarded-ad requirement for hints. Restore Purchases is in Settings.
 7. Games save unfinished runs locally. There is no cross-device saved-game sync.
 8. Debug-only purchase simulation and game test controls are excluded from release builds.
@@ -163,14 +163,14 @@ SUPPORT = {
  'zh-Hant': ('支援與聯絡', [
   ('聯絡開發者', f'<p>動物遊樂園（Animal Playground）由 {OWNER} 提供。如遇到遊戲、購買或隱私問題，請寄信至 <a href="mailto:{EMAIL}">{EMAIL}</a>。</p><p>請附上裝置型號、iOS／iPadOS 版本、App 版本、遊戲名稱、難度與問題發生步驟。可附截圖，請先遮蔽個人資料；不要提供密碼或付款卡號。</p>'),
   ('如何繼續遊戲？', '<p>回到主畫面選擇同一款遊戲與難度，依提示繼續尚未結束的一局。簡單與普通模式分開保存。進度儲存在裝置本機，目前沒有跨裝置同步功能。</p>'),
-  ('如何購買或恢復免廣告？', '<p>在主畫面或遊戲右上角選擇「免廣告」。這是一次性、非訂閱購買，移除所有廣告，也免除動物拼拼提示的獎勵廣告。已購買時，可使用原購買的 Apple 帳號，在設定按「恢復購買」。三款遊戲與動物拼拼全部 24 關均不需要購買即可遊玩。</p>'),
+  ('如何購買或恢復免廣告？', '<p>在主畫面或遊戲右上角選擇「免廣告」。這是一次性、非訂閱購買，移除所有廣告，也免除動物拼拼提示的獎勵廣告。已購買時，可使用原購買的 Apple 帳號，在設定按「恢復購買」。三款遊戲與動物拼拼全部 18 關均不需要購買即可遊玩。</p>'),
   ('排行榜沒有更新？', '<p>請確認網路連線與目前使用普通模式。動物拼拼只有正規遊戲更新排行；選關、重玩與簡單模式不計入。動物消消、動物轉轉會在普通模式結束一局後記錄最佳分數。</p>'),
   ('如何查看玩法？', '<p>三款遊戲右上角的「？」提供圖文說明；動物拼拼另有教學關。外觀、音效與震動可在設定調整。</p>'),
   ('資料與刪除請求', f'<p>本機進度、設定與紀錄可隨 App 刪除；這不會自動刪除雲端排行榜資料。需要查詢或刪除排行榜相關資料時，請寄信至 <a href="mailto:{EMAIL}">{EMAIL}</a>，提供排行榜暱稱、遊戲名稱及大約成績與日期，以協助確認紀錄。請勿以真實姓名或聯絡資訊作為公開暱稱。</p>')]),
  'en': ('Support & contact', [
   ('Contact the developer', f'<p>Animal Playground is provided by {OWNER}. For gameplay, purchase, or privacy questions, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p><p>Include your device model, iOS/iPadOS and app versions, game, difficulty, and steps to reproduce the issue. Screenshots are helpful; remove personal details first. Do not send passwords or payment card information.</p>'),
   ('Continue a game', '<p>Choose the same game and difficulty from the home screen, then continue the unfinished run when prompted. Easy and Normal progress are saved separately on your device. Saved games do not sync across devices.</p>'),
-  ('Buy or restore Ad-Free', '<p>Tap Ad-Free at the top right of the home or game screen. This is a one-time, non-subscription purchase. It removes all ads, including rewarded ads for Animal Tiles hints. To restore, use the Apple account that made the purchase and select Restore Purchases in Settings. All three games and all 24 Animal Tiles campaign levels are available without purchasing.</p>'),
+  ('Buy or restore Ad-Free', '<p>Tap Ad-Free at the top right of the home or game screen. This is a one-time, non-subscription purchase. It removes all ads, including rewarded ads for Animal Tiles hints. To restore, use the Apple account that made the purchase and select Restore Purchases in Settings. All three games and all 18 Animal Tiles campaign levels are available without purchasing.</p>'),
   ('Leaderboard not updating?', '<p>Check your internet connection and select Normal mode. Animal Tiles campaign results qualify; practice, History replays, and Easy do not. Animal Pop and Animal Spin record best scores when a Normal-mode run ends.</p>'),
   ('Find the instructions', '<p>Each game has illustrated instructions behind the top-right question-mark button. Animal Tiles also includes a tutorial. Appearance, sound, and haptics can be adjusted in Settings.</p>'),
   ('Data and deletion requests', f'<p>Deleting the app removes its local progress, settings, and records, but does not automatically remove cloud leaderboard records. For access or deletion requests, email <a href="mailto:{EMAIL}">{EMAIL}</a> with your leaderboard nickname, game, and approximate result and date so we can help identify the record. Avoid real names or contact details in public nicknames.</p>')])
@@ -200,7 +200,7 @@ PRIVACY = {
 SUPPORT['zh-Hans'] = ('支持与联系', [
  ('联系开发者', f'<p>动物游乐园（Animal Playground）由 {OWNER} 提供。如遇到游戏、购买或隐私问题，请发邮件至 <a href="mailto:{EMAIL}">{EMAIL}</a>。</p><p>请附上设备型号、iOS／iPadOS 版本、App 版本、游戏名称、难度与问题发生步骤。可附截图，请先遮盖个人信息；不要提供密码或付款卡号。</p>'),
  ('如何继续游戏？', '<p>返回主画面选择同一款游戏与难度，按提示继续尚未结束的一局。简单与普通模式分开保存。进度保存在设备本地，目前没有跨设备同步功能。</p>'),
- ('如何购买或恢复免广告？', '<p>在主画面或游戏右上角选择“免广告”。这是一次性、非订阅购买，移除所有广告，也免除动物拼拼提示的奖励广告。已购买时，可使用原购买的 Apple 账户，在设置点击“恢复购买”。三款游戏与动物拼拼全部 24 关均无需购买即可游玩。</p>'),
+ ('如何购买或恢复免广告？', '<p>在主画面或游戏右上角选择“免广告”。这是一次性、非订阅购买，移除所有广告，也免除动物拼拼提示的奖励广告。已购买时，可使用原购买的 Apple 账户，在设置点击“恢复购买”。三款游戏与动物拼拼全部 18 关均无需购买即可游玩。</p>'),
  ('排行榜没有更新？', '<p>请确认网络连接并使用普通模式。动物拼拼只有正规游戏更新排行；选关、重玩与简单模式不计入。动物消消、动物转转会在普通模式结束一局后记录最佳分数。</p>'),
  ('如何查看玩法？', '<p>三款游戏右上角的“？”提供图文说明；动物拼拼另有教学关。外观、音效与振动可在设置调整。</p>'),
  ('数据与删除请求', f'<p>本地进度、设置与记录可随 App 删除；这不会自动删除云端排行榜数据。需要查询或删除排行榜相关数据时，请发邮件至 <a href="mailto:{EMAIL}">{EMAIL}</a>，提供排行榜昵称、游戏名称及大致成绩与日期，以协助确认记录。请勿将真实姓名或联系信息用作公开昵称。</p>')])

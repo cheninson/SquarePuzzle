@@ -12,7 +12,7 @@ Animal Playground is a general-audience casual puzzle game for players seeking s
 
 3. Setup and access
 No manual registration, email address, password, sample files, or demo credentials are needed to enter the games. Firebase Authentication automatically creates an anonymous player account for online leaderboards. [DESCRIBE_THE_IMPLEMENTED_IN_APP_ACCOUNT_AND_ASSOCIATED_DATA_DELETION_ENTRY]
-Choose a game from the home screen, and select Easy or Normal. Tap the question-mark button for illustrated instructions. Animal Tiles has 24 free campaign levels from 5x5 to 10x10. Easy is unranked; Normal supports online rankings. Games preserve unfinished runs locally.
+Choose a game from the home screen, and select Easy or Normal. Tap the question-mark button for illustrated instructions. Animal Tiles has 18 free campaign levels from 5x5 to 10x10. Easy is unranked; Normal supports online rankings. Games preserve unfinished runs locally.
 Ad-Free is an optional, one-time, non-consumable purchase. Product ID: com.cheninson.SquarePuzzle.fullversion. Tap Ad-Free at the top right of the home/game screen. It removes all banner, interstitial and rewarded ads, including rewarded ads for Animal Tiles hints. It does not unlock levels. Restore Purchases is in Settings.
 Leaderboard names are system-generated from player identifiers and cannot be entered or changed by users. Legacy user-entered names are not displayed in this build. The local player sees only "You" in their own rows. No chat, photo uploads, or user-created game levels are provided.
 

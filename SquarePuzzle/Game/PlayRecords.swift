@@ -21,9 +21,17 @@ struct CampaignRun: Codable, Equatable {
     /// 這次遊戲剩下的提示次數（普通模式用；舊存檔沒有 = 一開始的次數）
     private var hintsRemaining: Int?
 
+    /// 這次遊戲總共用了幾次提示（免費 + 看廣告；排行榜全破時先比這個）
+    private var hintsUsedCount: Int?
+
     var hintsLeft: Int {
         get { hintsRemaining ?? CampaignRules.startingHints }
         set { hintsRemaining = max(0, newValue) }
+    }
+
+    var hintsUsed: Int {
+        get { hintsUsedCount ?? 0 }
+        set { hintsUsedCount = max(0, newValue) }
     }
 
     init(mode: GameMode) {
@@ -36,6 +44,7 @@ struct CampaignRun: Codable, Equatable {
         levelIDs = LevelCatalog.levels.map(\.id)
         rankingVersion = RankingVersion.current
         hintsRemaining = CampaignRules.startingHints
+        hintsUsedCount = 0
     }
 
     /// 關卡清單、計分規則都沒變，進度在範圍內才能接著玩

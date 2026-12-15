@@ -1,0 +1,13 @@
+{
+  "bottomInset": 34,
+  "width": 669,
+  "height": 951,
+  "arcade": "spin",
+  "checks": [
+    "Current production arcade controller; isolated bundle; timer held for screenshot"
+  ],
+  "pid": 79662,
+  "topInset": 82,
+  "captureDate": "2026-12-09",
+  "reusedFrom": "AppStoreScreenshots/AnimalPlayground-iPhone-Duo-2026-12-09/checks/zh-Hant/iPhone-Duo-inner-2007x2853/04-animal-spin.json"
+}

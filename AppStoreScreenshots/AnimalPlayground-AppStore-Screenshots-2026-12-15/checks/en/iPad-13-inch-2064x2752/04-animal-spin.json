@@ -1,0 +1,13 @@
+{
+  "bottomInset": 20,
+  "arcade": "spin",
+  "checks": [
+    "Current production arcade controller; isolated bundle; timer held for screenshot"
+  ],
+  "width": 1032,
+  "height": 1376,
+  "pid": 78827,
+  "topInset": 32,
+  "captureDate": "2026-12-09",
+  "reusedFrom": "AppStoreScreenshots/AnimalPlayground-AppStore-Screenshots-2026-12-09/checks/en/iPad-13-inch-2064x2752/04-animal-spin.json"
+}

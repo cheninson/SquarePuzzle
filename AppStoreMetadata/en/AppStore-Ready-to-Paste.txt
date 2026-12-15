@@ -16,11 +16,11 @@ Cute friends. Three ways to play.
 Animal Playground brings three puzzle games into one cozy space. Fit blocks into a square, swap animals to make matches, or spin rings to find pairs. Meet 15 animal friends and choose a game to suit your mood.
 
 ANIMAL TILES — FIND THE PERFECT FIT
-Drag shaped pieces onto the board and fill the square without gaps or overlaps. Play through 24 campaign levels, from 5×5 to 10×10.
+Drag shaped pieces onto the board and fill the square without gaps or overlaps. Play through 18 campaign levels, from 5×5 to 10×10.
 • Easy: fixed piece orientations, no rotation, and time to think.
 • Normal: rotate pieces and challenge your completion time.
-• Before you begin, only a few pieces are clear. Tap Start to reveal the rest and start the clock.
-• Hints show where some pieces belong. In Normal mode, the hint time penalty decreases as you play.
+• Each level opens with a card listing all of its pieces. The clock starts when the card closes.
+• Hints show where some pieces belong. A Normal campaign starts with 3 free hints and adds 1 each time you move up to a bigger grid. After that, watch a rewarded ad for a hint.
 • Includes a tutorial, level-select practice, and replays of your last 10 rounds.
 
 ANIMAL POP — SWAP, MATCH, AND COLLECT
@@ -42,9 +42,9 @@ PLAY AT YOUR OWN PACE
 • Made for iPhone and iPad, in English, Traditional Chinese, and Simplified Chinese.
 
 SEE HOW YOU STACK UP
-Normal mode qualifies for online leaderboards. Animal Tiles compares campaign completion and single-level best times. Animal Pop and Animal Spin each compare their own best scores. Easy mode stays off the leaderboards, as do Animal Tiles practice and History replays. Online leaderboards need an internet connection.
+Normal mode qualifies for online leaderboards. Animal Tiles ranks full campaign clears by fewest hints used, then total time; unfinished runs rank by how far they got. Animal Pop and Animal Spin each compare their own best scores. Easy mode stays off the leaderboards, as do Animal Tiles practice and History replays. Online leaderboards need an internet connection.
 
-All three games are free to play, including all 24 Animal Tiles campaign levels. The app contains ads, and Animal Tiles hints require a rewarded ad. An optional, one-time Ad-Free purchase removes all ads and the need to watch ads for hints. Ad-Free is not a subscription.
+All three games are free to play, including all 18 Animal Tiles campaign levels. The app contains ads, and once your free Animal Tiles hints are used up, more hints require a rewarded ad. An optional, one-time Ad-Free purchase removes all ads and the need to watch ads for hints. Ad-Free is not a subscription.
 
 Start with a little challenge. Stay for the cute company.
 
@@ -53,7 +53,7 @@ Welcome to Animal Playground, with Animal Tiles, Animal Pop, and Animal Spin in 
 • A new home screen and 15 animal friends.
 • Easy and Normal modes with saved progress in all three games.
 • Illustrated instructions in each game.
-• Updated Animal Tiles pre-start blur and hint timing explanations.
+• Animal Tiles now has 18 campaign levels, free hints, and leaderboards ranked by hints used and total time.
 
 免廣告內購名稱
 Ad-Free

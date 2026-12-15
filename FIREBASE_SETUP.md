@@ -1,7 +1,7 @@
 # SquarePuzzle × Firebase 設定步驟
 
 > 2026-12 改版：排行榜改成只看時間（全部／單局）、拿掉題庫與付費關卡、新的提示規則。
-> 要做的事：**第 5 節換安全規則**、**第 6 節清掉舊集合**；Remote Config 改用 `game_config_v2`（不設定也可以，用預設值）。
+> 要做的事：**第 5 節換安全規則**、**第 6 節清掉舊集合**；Remote Config 改用 `game_config_v3`（不設定也可以，用預設值）。
 
 目前 App **不裝 Firebase 也能直接執行**（使用內建預設值、排行榜資料先存在本機佇列）。
 照下面步驟加入 Firebase 後，`Services/FirebaseServices.swift` 裡的實作會自動啟用（用 `#if canImport` 判斷）。
@@ -29,18 +29,18 @@
 
 ## 3. Remote Config：遠端調整遊戲內容
 
-參數 key 改成 **`game_config_v2`**（類型選 JSON）。舊的 `game_config` 不再讀取，可以刪掉或留著不管。
+參數 key 改成 **`game_config_v3`**（類型選 JSON；2026-12-15 關卡改成 18 關時從 `game_config_v2` 換過來）。舊的 `game_config`、`game_config_v2` 新版 App 不再讀取；`game_config_v2` 還在用舊版 App 的玩家會讀，舊版都更新後再刪掉。
 欄位都可省略，省略的用 App 內建預設值（下面就是預設值）：
 
 ```json
 {
   "stages": [
-    { "gridSize": 5,  "minPieces": 4,  "maxPieces": 7 },
-    { "gridSize": 6,  "minPieces": 6,  "maxPieces": 9 },
-    { "gridSize": 7,  "minPieces": 7,  "maxPieces": 10 },
-    { "gridSize": 8,  "minPieces": 8,  "maxPieces": 11 },
-    { "gridSize": 9,  "minPieces": 9,  "maxPieces": 12 },
-    { "gridSize": 10, "minPieces": 10, "maxPieces": 13 }
+    { "gridSize": 5,  "minPieces": 4,  "maxPieces": 6, "minCells": 1 },
+    { "gridSize": 6,  "minPieces": 6,  "maxPieces": 8, "minCells": 2 },
+    { "gridSize": 7,  "minPieces": 7,  "maxPieces": 9, "minCells": 3 },
+    { "gridSize": 8,  "minPieces": 8,  "maxPieces": 10, "minCells": 4 },
+    { "gridSize": 9,  "minPieces": 9,  "maxPieces": 11, "minCells": 5 },
+    { "gridSize": 10, "minPieces": 10, "maxPieces": 12, "minCells": 6 }
   ],
   "hintRules": [
     { "gridSize": 5,  "penaltyMinutes": 2, "minPieces": 2 },
@@ -57,18 +57,20 @@
   "adRequiredForRefresh": true,
   "starThresholds": [1, 1.5, 2.5, 4.5],
   "freeHintMinPieces": 10,
-  "freeHintsPerLevel": 1
+  "freeHintsPerLevel": 1,
+  "bigPieceRule": { "singleMin": 1.4, "singleMax": 1.6, "pairMin": 2.0, "pairMax": 2.4, "excludedLevels": [] }
 }
 ```
 
 | 欄位 | 說明 |
 |---|---|
-| `stages` | 依序遊玩的階段：方格大小（3~12）與板塊數範圍。最後一關就是最後一個階段的最大塊數（預設 10×10 的 13 塊），所有關卡都免費 |
+| `stages` | 依序遊玩的階段：方格大小（3~12）與板塊數範圍。最後一關就是最後一個階段的最大塊數（預設 10×10 的 12 塊，共 18 關），所有關卡都免費。`minCells`：每塊板塊最少幾格（省略 = 邊長 − 4）；只改 `minCells` 不會開新的排行榜，但電腦難度星等是照預設值校正的（StructureAnalyzer），改了要重新校正 |
 | `hintRules` | 每種方格大小的提示懲罰（分鐘）與一次提示至少幾塊板塊 |
 | `hintCellsMin` / `hintCellsMax` | 一次提示標出的格子數佔盤面的比例範圍（預設 1/3 ~ 1/2） |
 | `giveUpMinutes` | 放棄、超時的基本時間（分鐘）。成績上限 = 這個時間 + 提示懲罰 |
 | `adRequiredForHint` | 提示是否要看廣告（購買「免廣告」的玩家一律不用；關掉就是全部免費）。每按 3~5 次提示會改跳「看廣告拿提示／購買免廣告」。`adRequiredForRefresh` 已無作用：遊戲不再提供重整 |
 | `starThresholds` | 開局卡片「電腦難度」的星等門檻 |
+| `bigPieceRule` | 大板塊規則：每關至少一塊的格數落在「邊長 × singleMin～singleMax」，或最大兩塊合計落在「邊長 × pairMin～pairMax」。`excludedLevels` 的關卡不套用（預設空的：18 關全部套用）；生成時 0.3 秒內生不出來也會不套用。五個欄位要一起寫；寫 `null` 就是關掉。改了不會開新排行榜，但星等要重新校正（StructureAnalyzer） |
 | `freeHintMinPieces` / `freeHintsPerLevel` | 已無作用：沒購買免廣告的玩家，提示一律要看廣告 |
 
 注意：
@@ -102,19 +104,22 @@
 
 ```
 rankings/{version}/runs/{uid}    // 動物拼拼：普通模式正規遊戲（闖關）最好的一次
-  playerID, nickname, version, levelsCleared, levelCount, timeMs, rankScore, updatedAt
+  playerID, nickname, version, levelsCleared, levelCount, timeMs, hintsUsed, rankScore, updatedAt
 ```
 
 - `levelsCleared`：過了幾關；`= levelCount` 就是全破，`timeMs` 是全破總時間（沒全破就是過的那幾關的時間總和）
-- `rankScore = levelsCleared × 10000000000 − timeMs`：越大越前面（過的關多的在前，關數一樣時間短的在前）
-- 排行榜畫面：全破的顯示總時間，沒全破的顯示「過到第 N 關」
+- `hintsUsed`：這次遊戲總共用了幾次提示（免費 + 看廣告，0 ~ 999）
+- `rankScore`：越大越前面
+  - 全破：`levelsCleared × 10000000000000 − hintsUsed × 10000000000 − timeMs`（提示少的在前，提示一樣時間短的在前）
+  - 沒全破：`levelsCleared × 10000000000000 − timeMs`（過的關多的在前，關數一樣時間短的在前，不看提示）
+- 排行榜畫面：全破的顯示「總時間 · 💡 提示次數」，沒全破的顯示「過到第 N 關」
 - 每過一關就更新一次（中途離開也有成績）
-- 闖關規則（scoringRevision 3）：提示一開始 3 次、每關最多 1 次、每升一級方格 +1、提示不加時間；放棄或單局超過 15 分鐘就結束這次遊戲
+- 闖關規則（scoringRevision 4）：一開始 3 次免費提示、每升一級方格 +1；免費用完可以看廣告拿（免廣告玩家直接拿）；每關最多 1 次、提示不加時間；沒有時間上限，每玩 10 分鐘問一次要不要提示；放棄就結束這次遊戲
 - 舊的 `levels/…`（單局）與 `campaign/…`（全部）已經不用了
 
-`version` 例：`s2~5x4-7_6x6-9_7x7-10_8x8-11_9x9-12_10x10-13~h5p2m2_6p3m2_7p4m3_8p5m3_9p6m4_10p7m4~c33.3333-50~g10`
-- `s3`：計分算法版本（`RankingVersion.scoringRevision`，程式裡的公式改了要手動 +1）
-- 結尾的 `~r3+1t900`：闖關規則（一開始 3 次提示、升級 +1、單局上限 900 秒）
+`version` 例：`s4~5x4-6_6x6-8_7x7-9_8x8-10_9x9-11_10x10-12~h5p2m2_6p3m2_7p4m3_8p5m3_9p6m4_10p7m4~c33.3333-50~g10~r3+1`
+- `s4`：計分算法版本（`RankingVersion.scoringRevision`，程式裡的公式改了要手動 +1）
+- 結尾的 `~r3+1`：闖關規則（一開始 3 次免費提示、升級 +1）
 - 關卡組（`stages`）、`h…`：每種大小的懲罰分鐘與最少提示塊數、`c…`：提示格子比例、`g…`：放棄時間
 - 用 Remote Config 改了上面任何一項，App 下次啟動就換新版本：新的排行榜、手機裡舊版本的個人最佳與玩到一半的正規遊戲都作廢，不會上傳
 
@@ -159,14 +164,17 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 闖關成績：關數在 1 ~ 總關數之間，rankScore 要跟關數、時間對得上
+    // 闖關成績：關數在 1 ~ 總關數之間，rankScore 要跟關數、提示次數（全破才算）、時間對得上
     function validRun() {
       let d = request.resource.data;
-      return d.levelsCleared is int && d.levelCount is int
+      let base = d.levelsCleared * 10000000000000 - d.timeMs;
+      return d.levelsCleared is int && d.levelCount is int && d.hintsUsed is int
           && d.levelsCleared > 0 && d.levelsCleared <= d.levelCount
+          && d.hintsUsed >= 0 && d.hintsUsed <= 999
           && d.timeMs < 10000000000
           && d.rankScore is int
-          && d.rankScore == d.levelsCleared * 10000000000 - d.timeMs;
+          && ((d.levelsCleared == d.levelCount && d.rankScore == base - d.hintsUsed * 10000000000)
+              || (d.levelsCleared < d.levelCount && d.rankScore == base));
     }
 
     // Match3、寶石旋轉的分數排行：每個排行榜（board，例如 match3-v1）每個玩家一筆，只能越來越高（或一樣高時改暱稱）
@@ -217,7 +225,7 @@ firebase firestore:delete players --recursive --project squrepuzzle
 ```
 
 新的 `rankings` 不用先建立，第一筆成績上傳時會自動出現。換版本後，舊版本的 `rankings/{舊 version}` 不會再被讀到，不需要可以刪掉。
-Remote Config 的舊參數 `game_config` 也可以一併刪掉。
+Remote Config 的舊參數 `game_config` 也可以一併刪掉（`game_config_v2` 等舊版 App 都更新後再刪）。
 
 手機端：新版第一次啟動時會自動清掉手機裡的舊題庫快取與舊排行統計（`LegacyCleanup`），玩家的關卡解鎖進度保留。
 
